@@ -1,0 +1,39 @@
+// Signatures of containers whose content is encrypted. When one of them
+// matches, LENTE identifies the file and stops: it never tries to decrypt.
+.{
+    .{
+        .name = "openssl-salted",
+        .description = "OpenSSL encrypted data with a salt header",
+        .state = .encrypted,
+        .offset = 0,
+        .signature = "Salted__",
+    },
+    .{
+        .name = "luks",
+        .description = "LUKS encrypted volume",
+        .state = .encrypted,
+        .offset = 0,
+        .signature = "LUKS\xba\xbe",
+    },
+    .{
+        .name = "age",
+        .description = "age encrypted file",
+        .state = .encrypted,
+        .offset = 0,
+        .signature = "age-encryption.org/v1",
+    },
+    .{
+        .name = "pgp-armored",
+        .description = "ASCII-armored OpenPGP message",
+        .state = .encrypted,
+        .offset = 0,
+        .signature = "-----BEGIN PGP MESSAGE-----",
+    },
+    .{
+        .name = "ansible-vault",
+        .description = "Ansible Vault encrypted content",
+        .state = .encrypted,
+        .offset = 0,
+        .signature = "$ANSIBLE_VAULT;",
+    },
+}

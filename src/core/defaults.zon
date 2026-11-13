@@ -1,0 +1,11 @@
+.{
+    // Bytes shown on each line of a hex dump.
+    .hexdump_bytes_per_line = 16,
+    // Block size used to chart entropy along the file.
+    .entropy_block_bytes = 4096,
+    // Shortest run of printable characters reported as a string.
+    .strings_min_chars = 4,
+    // Entropy, in bits per byte, above which a block looks compressed or
+    // encrypted and is reported as a finding.
+    .high_entropy_bits = 7.5,
+}

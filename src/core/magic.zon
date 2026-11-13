@@ -1,0 +1,49 @@
+// File signatures ("magic numbers"). Order matters: the first match wins.
+// Each entry names the map that understands the format, when there is one.
+.{
+    .{
+        .name = "elf",
+        .description = "ELF executable, object or shared library",
+        .offset = 0,
+        .signature = "\x7fELF",
+        .map = "elf",
+    },
+    .{
+        .name = "mfmt",
+        .description = "MFMT sample image",
+        .offset = 0,
+        .signature = "MFMT",
+        .map = "mfmt",
+    },
+    .{
+        .name = "larc",
+        .description = "LARC sample archive",
+        .offset = 0,
+        .signature = "LARC",
+        .map = "larc",
+    },
+    .{
+        .name = "png",
+        .description = "PNG image",
+        .offset = 0,
+        .signature = "\x89PNG\r\n\x1a\n",
+    },
+    .{
+        .name = "zip",
+        .description = "ZIP archive",
+        .offset = 0,
+        .signature = "PK\x03\x04",
+    },
+    .{
+        .name = "gzip",
+        .description = "gzip compressed data",
+        .offset = 0,
+        .signature = "\x1f\x8b",
+    },
+    .{
+        .name = "sqlite",
+        .description = "SQLite database",
+        .offset = 0,
+        .signature = "SQLite format 3\x00",
+    },
+}
