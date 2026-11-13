@@ -1,0 +1,8 @@
+.git/
+.zig-cache/
+zig-out/
+zig-pkg/
+smoke/
+*.db
+*.db-wal
+*.db-shm
