@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 320" role="img" aria-labelledby="title desc">
+  <title id="title">LENTE — taller de ingeniería inversa de formatos y binarios</title>
+  <desc id="desc">El icono de la lente sobre una rejilla de bytes, la palabra LENTE y debajo su propio volcado hexadecimal: 4C 45 4E 54 45.</desc>
+
+  <rect width="1280" height="320" rx="28" fill="#0B0F14"/>
+  <rect x="1" y="1" width="1278" height="318" rx="27" fill="none" stroke="#2A3644" stroke-width="2"/>
+
+  <!-- Icon -->
+  <g transform="translate(64 64) scale(0.75)">
+    <g fill="#33414F">
+      <rect x="39" y="39" width="34" height="34" rx="8"/>
+      <rect x="87" y="39" width="34" height="34" rx="8"/>
+      <rect x="135" y="39" width="34" height="34" rx="8"/>
+      <rect x="183" y="39" width="34" height="34" rx="8"/>
+      <rect x="39" y="87" width="34" height="34" rx="8"/>
+      <rect x="183" y="87" width="34" height="34" rx="8"/>
+      <rect x="39" y="135" width="34" height="34" rx="8"/>
+      <rect x="183" y="135" width="34" height="34" rx="8"/>
+      <rect x="39" y="183" width="34" height="34" rx="8"/>
+      <rect x="87" y="183" width="34" height="34" rx="8"/>
+      <rect x="135" y="183" width="34" height="34" rx="8"/>
+    </g>
+    <line x1="173" y1="173" x2="212" y2="212" stroke="#F5A524" stroke-width="16" stroke-linecap="round"/>
+    <circle cx="128" cy="128" r="64" fill="#121923" stroke="#F5A524" stroke-width="10"/>
+    <rect x="87" y="87" width="82" height="34" rx="8" fill="#F5A524"/>
+    <rect x="87" y="135" width="34" height="34" rx="8" fill="#56C2E6"/>
+    <rect x="135" y="135" width="34" height="34" rx="8" fill="#E6EDF3"/>
+  </g>
+
+  <!-- Wordmark: drawn letters, no font dependency -->
+  <g transform="translate(319 71)" fill="none" stroke-width="14">
+    <path d="M188 0L246 96" stroke="#F5A524" stroke-linecap="butt"/>
+    <g stroke="#E6EDF3" stroke-linecap="square" stroke-linejoin="miter">
+      <path d="M0 0V96H58"/>
+      <path d="M152 0H94V96H152M94 48H140"/>
+      <path d="M188 96V0M246 96V0"/>
+      <path d="M282 0H340M311 0V96"/>
+      <path d="M434 0H376V96H434M376 48H422"/>
+    </g>
+  </g>
+
+  <!-- The name seen through its own tool -->
+  <g font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace">
+    <text x="312" y="224" font-size="26" xml:space="preserve"><tspan fill="#56C2E6">00000000</tspan><tspan fill="#F5A524">  4C 45 4E 54 45</tspan><tspan fill="#7BD88F">  |LENTE|</tspan></text>
+    <text x="312" y="264" font-size="20" fill="#8B98A8">Taller de ingeniería inversa de formatos y binarios</text>
+
+    <!-- Background texture: the first bytes of an ELF header -->
+    <g font-size="17" fill="#3B4A5A" xml:space="preserve">
+      <text x="872" y="98">00000000  <tspan fill="#F5A524" fill-opacity="0.85">7F 45 4C 46</tspan> 02 01 01 00</text>
+      <text x="872" y="128">00000008  00 00 00 00 00 00 00 00</text>
+      <text x="872" y="158">00000010  02 00 <tspan fill="#56C2E6" fill-opacity="0.85">3E 00</tspan> 01 00 00 00</text>
+      <text x="872" y="188">00000018  10 15 00 01 00 00 00 00</text>
+    </g>
+  </g>
+</svg>

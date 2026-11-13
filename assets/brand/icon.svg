@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+  <title id="title">LENTE</title>
+  <desc id="desc">Una lente sobre una rejilla de bytes: los que quedan bajo el cristal se agrupan en campos.</desc>
+
+  <rect width="256" height="256" rx="56" fill="#0B0F14"/>
+  <rect x="1" y="1" width="254" height="254" rx="55" fill="none" stroke="#2A3644" stroke-width="2"/>
+
+  <!-- Raw bytes: an undifferentiated grid -->
+  <g fill="#33414F">
+    <rect x="39" y="39" width="34" height="34" rx="8"/>
+    <rect x="87" y="39" width="34" height="34" rx="8"/>
+    <rect x="135" y="39" width="34" height="34" rx="8"/>
+    <rect x="183" y="39" width="34" height="34" rx="8"/>
+    <rect x="39" y="87" width="34" height="34" rx="8"/>
+    <rect x="183" y="87" width="34" height="34" rx="8"/>
+    <rect x="39" y="135" width="34" height="34" rx="8"/>
+    <rect x="183" y="135" width="34" height="34" rx="8"/>
+    <rect x="39" y="183" width="34" height="34" rx="8"/>
+    <rect x="87" y="183" width="34" height="34" rx="8"/>
+    <rect x="135" y="183" width="34" height="34" rx="8"/>
+  </g>
+
+  <!-- The lens -->
+  <line x1="173" y1="173" x2="212" y2="212" stroke="#F5A524" stroke-width="16" stroke-linecap="round"/>
+  <circle cx="128" cy="128" r="64" fill="#121923" stroke="#F5A524" stroke-width="10"/>
+
+  <!-- Under the glass the same bytes become fields: one of two bytes, two of one -->
+  <rect x="87" y="87" width="82" height="34" rx="8" fill="#F5A524"/>
+  <rect x="87" y="135" width="34" height="34" rx="8" fill="#56C2E6"/>
+  <rect x="135" y="135" width="34" height="34" rx="8" fill="#E6EDF3"/>
+</svg>
