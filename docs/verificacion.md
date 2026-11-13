@@ -15,7 +15,7 @@
 | Capstone | 5.0.9 | 2026-05-28 | SHA-256 del tarball de la etiqueta | F-08 |
 | Imagen base | `debian:13.7-slim` | 2026-11-05 | Digest SHA-256 | F-10 |
 | SQLite (se integra en F7) | 3.54.1 | 2026-10-16 | Pendiente | F-19 |
-| libvaxis (se integra en F7) | commit `25b4bd73` | 2026-11-12 | Pendiente | F-23 |
+| libvaxis (se integra en F7) | commit `25b4bd73` | Rama principal al 2026-11-12 | Pendiente | F-23 |
 
 Los valores completos viven en un solo sitio: [`smoke/Dockerfile`](../smoke/Dockerfile) y [`smoke/build.zig.zon`](../smoke/build.zig.zon).
 
@@ -140,7 +140,7 @@ RESULT: PASS
 
 | # | Riesgo | Mitigación |
 |---|--------|------------|
-| 1 | **Zig aún no es 1.0.** Cada serie reciente rompió algo: E/S (0.15 y 0.16), enlace con C (0.16 y 0.17), sistema de build (0.17). | Versión fijada por hash en Docker y en CI, y `minimum_zig_version` en el manifiesto. No se actualiza durante el desarrollo. El uso de `std.Io` y de la API de build se concentra en pocos módulos. Procedimiento de actualización: leer las notas de versión, subir la versión en una rama, `zig build test`, corregir. |
+| 1 | **Zig aún no es 1.0.** Las dos últimas series rompieron algo: E/S (0.16), enlace con C (0.16 y 0.17), sistema de build (0.17). | Versión fijada por hash en Docker y en CI, y `minimum_zig_version` en el manifiesto. No se actualiza durante el desarrollo. El uso de `std.Io` y de la API de build se concentra en pocos módulos. Procedimiento de actualización: leer las notas de versión, subir la versión en una rama, `zig build test`, corregir. |
 | 2 | **Dependencias de Zig sin versiones etiquetadas** (ziglua y libvaxis siguen la rama principal). | Fijadas por commit y hash de contenido. ziglua es una capa fina: si se rompe, se llama a la API C de Lua con `translate-c`. |
 | 3 | **Entradas no confiables.** El motor lee archivos que pueden estar mal formados a propósito. | Toda lectura pasa por un punto que comprueba límites y usa aritmética con desbordamiento controlado. Los binarios se publican en `ReleaseSafe`, que conserva esas comprobaciones. Fuzzing con el fuzzer integrado de Zig; AFL++ como segunda opinión si hace falta. |
 | 4 | **La caja de arena de Lua tiene un hueco conocido:** el gancho de conteo no se dispara dentro de funciones C (F-18). | Límite de memoria con un asignador con tope (ziglua acepta cualquier `Allocator`). Entorno por lista blanca: no se exponen `string.rep`, los patrones ni `math.random` (este último, además, rompería la reproducibilidad de T-11). Carga solo en modo texto (F-17). |

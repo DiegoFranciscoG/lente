@@ -22,7 +22,7 @@ Taller de ingeniería inversa de formatos y binarios para Linux: núcleo en Zig,
 | ID | Fuente | URL | Dato o regla que sale de ahí | Estado |
 |----|--------|-----|------------------------------|--------|
 | F-01 | Zig, índice oficial de descargas | https://ziglang.org/download/index.json | Estables: 0.17.1 (2026-11-02), 0.17.0 (2026-10-01), 0.16.0 (2026-04-13), 0.15.2 (2025-10-11). SHA-256 de cada tarball. | VERIFICADO |
-| F-02 | Zig 0.17.0, notas de versión | https://ziglang.org/download/0.17.0/release-notes.html | `@cImport` eliminado; `Step.TranslateC` obsoleto a favor del paquete `translate-c`; `zig build` separa configurador y ejecutor; el fuzzer integrado no cambió; regresiones conocidas (ninguna afecta a Linux x86-64/aarch64 con libc); la hoja de ruta aún incluye "completar y estabilizar el lenguaje". | VERIFICADO |
+| F-02 | Zig 0.17.0, notas de versión | https://ziglang.org/download/0.17.0/release-notes.html | `@cImport` eliminado; `Step.TranslateC` obsoleto a favor del paquete `translate-c`; `zig build` separa configurador y ejecutor; el fuzzer integrado no cambió; lista cinco regresiones conocidas, ninguna de las cuales apareció en la prueba de humo; la hoja de ruta aún incluye "completar y estabilizar el lenguaje". | VERIFICADO |
 | F-03 | Zig 0.16.0, notas de versión | https://ziglang.org/download/0.16.0/release-notes.html | E/S como interfaz (`std.Io`); `main(init: std.process.Init)`; `File.MemoryMap`; dependencias en `zig-pkg/` junto al `build.zig`; fuzzer con `std.testing.Smith`; `--test-timeout`. | VERIFICADO |
 | F-04 | Lua, historial de versiones | https://www.lua.org/versions.html | Lua 5.5 se publicó el 22-dic-2025; la publicación vigente es 5.5.1 (03-ago-2026). La última de 5.4 es 5.4.9 (25-ago-2026) y no habrá más. Versiones distintas (5.4 → 5.5) no son compatibles a nivel binario. | VERIFICADO |
 | F-05 | Lua, área de descargas | https://www.lua.org/ftp/ | `lua-5.5.1.tar.gz`, 398 643 bytes, SHA-256 `1c4b4068…73dce`. | VERIFICADO |
@@ -30,7 +30,7 @@ Taller de ingeniería inversa de formatos y binarios para Linux: núcleo en Zig,
 | F-07 | translate-c (paquete oficial de Zig) | https://codeberg.org/ziglang/translate-c | Sustituto de `@cImport`. Commit `38d8339d…` (2026-09-30), el mismo que usa ziglua; exige Zig ≥ 0.17.0-dev. | VERIFICADO |
 | F-08 | Capstone, publicaciones | https://github.com/capstone-engine/capstone/releases | 5.0.9 (2026-05-28): correcciones de CVE retroportadas. 5.0.8 (2026-05-23): corrige CVE-2026-47143. 5.0.7 (2026-02-09): corrige CVE-2025-68114 y CVE-2025-67873. 6.0.0 sigue en Alpha11 (2026-09-21). Licencia BSD de 3 cláusulas (`LICENSE.TXT`). | VERIFICADO |
 | F-09 | AFL++ | https://github.com/AFLplusplus/AFLplusplus | Última publicación v5.03c (2026-09-02). Herramienta externa: no se enlaza con LENTE. | VERIFICADO |
-| F-10 | Debian, imágenes oficiales | https://hub.docker.com/_/debian | `debian:13.7-slim` (2026-11-05), digest `sha256:a72b4433…b6b2`. Trae binutils 2.44, CMake 3.31.6 y GCC 14.2. | VERIFICADO |
+| F-10 | Debian, imágenes oficiales | https://hub.docker.com/_/debian | `debian:13.7-slim` (2026-11-05), digest `sha256:a72b4433…b6b2`. Sus repositorios instalan binutils 2.44, CMake 3.31.6 y GCC 14.2. | VERIFICADO |
 
 ### 2.2 Formatos binarios y análisis estático
 
@@ -39,7 +39,7 @@ Taller de ingeniería inversa de formatos y binarios para Linux: núcleo en Zig,
 | F-11 | System V gABI, cabecera ELF | https://gabi.xinuos.com/elf/02-eheader.html | `EI_CLASS` es el byte 4 (`ELFCLASS64` = 2); `EI_DATA` es el byte 5 (`ELFDATA2LSB` = 1); campos `e_machine`, `e_shoff`, `e_shentsize`, `e_shnum`. | VERIFICADO |
 | F-12 | System V gABI, valores de máquina | https://gabi.xinuos.com/elf/a-emachine.html | `EM_X86_64` = 62; `EM_AARCH64` = 183. | VERIFICADO |
 | F-13 | Linux man-pages, `elf(5)` | https://man7.org/linux/man-pages/man5/elf.5.html | Un ELF es una cabecera seguida de tabla de programa, tabla de secciones o ambas; `<elf.h>` define las estructuras. | VERIFICADO |
-| F-14 | Linux man-pages, `mmap(2)` | https://man7.org/linux/man-pages/man2/mmap.2.html | `PROT_READ`: las páginas solo pueden leerse. `MAP_PRIVATE`: copia privada que no llega al archivo. Base de la regla "el original nunca se toca". | VERIFICADO |
+| F-14 | Linux man-pages, `mmap(2)` | https://man7.org/linux/man-pages/man2/mmap.2.html | `PROT_READ`: las páginas solo pueden leerse. `MAP_PRIVATE`: copia privada cuyos cambios no se trasladan al archivo. Base de la regla "el original nunca se toca". | VERIFICADO |
 | F-15 | GNU binutils 2.44 (`readelf`, `objdump`) | https://sourceware.org/binutils/docs/binutils/ | Herramientas de referencia contra las que se valida el lector de ELF y el desensamblado. Usadas en la prueba de humo. | VERIFICADO (uso) |
 | F-16 | C. E. Shannon, "A Mathematical Theory of Communication", Bell System Technical Journal, 1948 | https://doi.org/10.1002/j.1538-7305.1948.tb01338.x | Entropía H = −Σ pᵢ log₂ pᵢ; para bytes, entre 0 y 8 bits. | Referencia bibliográfica (el DOI resuelve; el texto no se releyó hoy) |
 
@@ -64,7 +64,7 @@ Taller de ingeniería inversa de formatos y binarios para Linux: núcleo en Zig,
 | ID | Fuente | URL | Dato o regla que sale de ahí | Estado |
 |----|--------|-----|------------------------------|--------|
 | F-23 | libvaxis | https://github.com/rockorager/libvaxis | Biblioteca de TUI escrita en Zig, licencia MIT, manifiesto 0.6.0 con Zig mínimo 0.17.0, actividad el 2026-11-12. Su última etiqueta (v0.5.1) es de 2024: se fija por commit. | VERIFICADO |
-| F-24 | notcurses | https://github.com/dankamongmen/notcurses | 3.0.17 (2025-10-28), en C, con dependencias de sistema. | VERIFICADO |
+| F-24 | notcurses | https://github.com/dankamongmen/notcurses | 3.0.17 (2025-10-28), escrita en C. | VERIFICADO |
 | F-25 | FTXUI | https://github.com/ArthurSonzogni/FTXUI | v7.0.3 (2026-08-06), MIT, API en C++ (sin API en C). | VERIFICADO |
 | F-26 | NO_COLOR | https://no-color.org/ | Si la variable `NO_COLOR` existe y no está vacía, el programa no debe añadir color ANSI. | VERIFICADO |
 | F-27 | W3C, WCAG 2.2, criterio 1.4.3 | https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html | Contraste mínimo 4,5:1 para texto; el valor calculado no se redondea. | VERIFICADO |
@@ -76,7 +76,7 @@ Taller de ingeniería inversa de formatos y binarios para Linux: núcleo en Zig,
 |----|--------|-----|------------------------------|--------|
 | F-29 | Kaitai Struct | https://kaitai.io/ | Lenguaje declarativo (`.ksy`) que se compila a parsers en varios lenguajes: requiere un paso de generación de código. | VERIFICADO |
 | F-30 | ImHex, Pattern Language | https://docs.werwolv.net/pattern-language | Lenguaje propio de ImHex para analizar y visualizar datos binarios. | VERIFICADO |
-| F-31 | rizin | https://rizin.re/ | Marco libre de ingeniería inversa, orientado a línea de comandos. | VERIFICADO |
+| F-31 | rizin | https://rizin.re/ | Marco libre y de código abierto de ingeniería inversa, con enfoque Unix. | VERIFICADO |
 
 ### 2.7 Marco legal (Ecuador)
 
