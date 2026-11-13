@@ -161,18 +161,26 @@ pub const Node = struct {
     }
 
     /// Follows a path such as "header.e_machine" or "sections[3].sh_name".
+    /// A name may contain dots itself (".text"): at each step the longest
+    /// child name that fits the rest of the path is the one followed.
     pub fn find(node: *const Node, path: []const u8) ?*const Node {
         var current = node;
         var rest = path;
         while (rest.len > 0) {
-            if (rest[0] == '.') {
-                rest = rest[1..];
-                continue;
+            if (rest[0] == '.') rest = rest[1..];
+            if (rest.len == 0) break;
+
+            var best: ?*const Node = null;
+            var it = current.children();
+            while (it.next()) |candidate| {
+                const name = candidate.name;
+                if (name.len == 0 or !std.mem.startsWith(u8, rest, name)) continue;
+                const at_boundary = rest.len == name.len or rest[name.len] == '.' or rest[name.len] == '[';
+                if (!at_boundary) continue;
+                if (best == null or name.len > best.?.name.len) best = candidate;
             }
-            var stop: usize = if (rest[0] == '[') 1 else 0;
-            while (stop < rest.len and rest[stop] != '.' and rest[stop] != '[') stop += 1;
-            current = current.child(rest[0..stop]) orelse return null;
-            rest = rest[stop..];
+            current = best orelse return null;
+            rest = rest[current.name.len..];
         }
         return current;
     }

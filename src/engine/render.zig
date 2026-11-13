@@ -13,7 +13,11 @@ const hex_preview_bytes = 16;
 /// Writes text between quotes, with everything that is not printable ASCII
 /// escaped: content read from a target must never reach a terminal raw.
 pub fn writeQuoted(out: *Writer, text: []const u8) Writer.Error!void {
-    const shown = text[0..@min(text.len, preview_bytes)];
+    try writeQuotedUpTo(out, text, preview_bytes);
+}
+
+fn writeQuotedUpTo(out: *Writer, text: []const u8, limit: usize) Writer.Error!void {
+    const shown = text[0..@min(text.len, limit)];
     try out.writeByte('"');
     for (shown) |byte| switch (byte) {
         '"' => try out.writeAll("\\\""),
@@ -128,7 +132,9 @@ fn writePathNode(out: *Writer, node: *const Node, bytes: []const u8, path: *[max
     switch (node.value) {
         .unsigned => |value| try out.print("{d}", .{value}),
         .signed => |value| try out.print("{d}", .{value}),
-        else => try writeValue(out, node, bytes),
+        // Scripts get the whole string, never a preview.
+        .text => |text| try writeQuotedUpTo(out, text, text.len),
+        .float, .none => try writeValue(out, node, bytes),
     }
     try out.print("\t{s}\n", .{node.label orelse ""});
 }
