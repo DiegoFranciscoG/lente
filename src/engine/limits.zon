@@ -1,0 +1,23 @@
+// Default limits of the map engine. A host embedding the engine may pass its
+// own; these are the ones the `lente` tool uses.
+.{
+    // Lua VM instructions one run (loading a map or parsing a target) may
+    // execute before it is aborted.
+    .instruction_budget = 50_000_000,
+    // Memory the Lua state may hold, in bytes (64 MiB).
+    .memory_bytes = 67_108_864,
+    // Fields a single parse may produce.
+    .max_nodes = 400_000,
+    // How deep structures, arrays and includes may nest.
+    .max_depth = 64,
+    // Longest string value copied into Lua, in bytes.
+    .max_string_bytes = 65_536,
+    // Longest field name kept, in bytes.
+    .max_name_bytes = 96,
+    // Longest label attached to a field, in bytes.
+    .max_label_bytes = 256,
+    // Largest map source accepted, in bytes (1 MiB).
+    .max_map_source_bytes = 1_048_576,
+    // Maps one engine may hold.
+    .max_maps = 64,
+}
