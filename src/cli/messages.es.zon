@@ -1,0 +1,119 @@
+.{
+    .help =
+    \\LENTE {} - taller de ingeniería inversa de formatos y binarios
+    \\Análisis estático y de solo lectura: LENTE nunca ejecuta ni modifica lo que analiza.
+    \\
+    \\Uso: lente <orden> [opciones]
+    \\
+    \\Ver un archivo
+    \\  info <archivo>              tipo, tamaño, hashes, entropía y protección
+    \\  hex <archivo>               volcado hexadecimal        [--offset N] [--length N] [--width N]
+    \\  entropy <archivo>           entropía por bloques       [--block N]
+    \\  strings <archivo>           cadenas ASCII y UTF-16     [--min N] [--ascii] [--utf16]
+    \\  find <archivo> <patrón>     busca bytes ("7F 45 ?? 46") o texto con --text
+    \\
+    \\Entender su formato
+    \\  map <archivo>               aplica un mapa             [--map NOMBRE|ARCHIVO.lua] [--maps DIR]
+    \\                                                         [--format tree|paths|json|json-pretty]
+    \\  maps                        lista los mapas disponibles [--maps DIR]
+    \\  disasm <archivo>            desensambla el código que marca el mapa
+    \\                              [--origin own|free_software|authorized] [--name CAMPO] [--limit N]
+    \\  open <archivo>              abre el taller interactivo [--map ...] [--maps DIR]
+    \\
+    \\Proyecto (anotaciones en lente.db)
+    \\  init                        crea el proyecto en la carpeta actual
+    \\  add <archivo>               registra un objetivo       --origin own|free_software|public_format|authorized
+    \\                                                         [--protection none|encrypted|protected]
+    \\  targets                     lista los objetivos registrados
+    \\  note <archivo> <offset> <longitud> <etiqueta> [comentario]
+    \\  notes <archivo>             lista las anotaciones de un objetivo
+    \\
+    \\Laboratorio de práctica
+    \\  lab list                    retos disponibles
+    \\  lab show <id>               enunciado de un reto
+    \\  lab check <id> <respuesta>  comprueba una respuesta
+    \\  lab score                   puntuación local
+    \\
+    \\Otros
+    \\  version                     versión del programa y de sus componentes
+    \\  help                        esta ayuda
+    \\
+    \\Los números aceptan decimal o hexadecimal (0x40).
+    \\Códigos de salida: 0 correcto, 1 error de uso o de archivo, 2 el mapa no pudo describir
+    \\todo el archivo, 3 el análisis se detuvo porque el objetivo está cifrado o protegido.
+    \\
+    ,
+
+    .unknown_command = "orden desconocida: '{}'. Prueba 'lente help'.\n",
+    .unknown_option = "opción desconocida: '{}'.\n",
+    .missing_value = "la opción '{}' necesita un valor.\n",
+    .missing_argument = "falta un argumento: {}.\n",
+    .too_many_arguments = "sobran argumentos: '{}'.\n",
+    .invalid_number = "'{}' no es un número válido.\n",
+    .invalid_choice = "'{}' no es un valor válido para {}. Valores: {}.\n",
+    .invalid_pattern = "'{}' no es un patrón válido. Ejemplo: \"7F 45 ?? 46\".\n",
+
+    .cannot_open = "no se pudo abrir '{}': {}.\n",
+    .cannot_read = "no se pudo leer '{}': {}.\n",
+    .protected_stop = "análisis detenido: el objetivo está marcado como {} ({}).\nLENTE no descifra ni elude protecciones.\n",
+    .protected_declared = "declarado por quien analiza",
+
+    .label_file = "archivo",
+    .label_size = "tamaño",
+    .label_type = "tipo",
+    .label_map = "mapa",
+    .label_sha256 = "sha256",
+    .label_crc32 = "crc32",
+    .label_entropy = "entropía",
+    .label_protection = "protección",
+    .label_origin = "origen",
+    .value_unknown = "desconocido",
+    .value_none = "ninguna",
+    .value_bytes = "bytes",
+    .value_bits_per_byte = "bits por byte",
+    .not_analysed = "no se analiza",
+
+    .no_map_for_file = "no hay un mapa para este tipo de archivo. Indica uno con --map.\n",
+    .map_not_loaded = "el mapa '{}' no se pudo cargar: {}\n",
+    .map_defines_nothing = "'{}' no define ningún mapa (falta lente.map).\n",
+    .map_unknown = "no existe el mapa '{}'. Usa 'lente maps' para ver los disponibles.\n",
+    .parse_stopped = "el mapa '{}' se detuvo en 0x{}: {}\n",
+    .parse_where = "  en {}\n",
+    .no_matches = "sin coincidencias.\n",
+    .matches_found = "{} coincidencias.\n",
+
+    .origin_required = "para desensamblar hay que declarar el origen del binario: --origin own|free_software|authorized,\no registrarlo antes con 'lente add'. LENTE solo trabaja sobre material que tienes derecho a estudiar.\n",
+    .no_code = "el mapa no marcó código en este archivo.\n",
+    .code_not_found = "no hay código llamado '{}'.\n",
+    .disasm_incomplete = "aviso: '{}' no se pudo desensamblar entero; se detuvo en 0x{}.\n",
+
+    .project_missing = "no hay un proyecto aquí. Crea uno con 'lente init'.\n",
+    .project_exists = "ya existe un proyecto en esta carpeta ({}).\n",
+    .project_created = "proyecto creado: {}\n",
+    .target_added = "objetivo registrado: {} ({})\n",
+    .target_known = "este archivo ya estaba registrado como '{}'.\n",
+    .target_not_registered = "'{}' no está registrado en el proyecto. Usa 'lente add'.\n",
+    .note_added = "anotación guardada en 0x{} (+{}).\n",
+    .no_targets = "el proyecto no tiene objetivos.\n",
+    .no_notes = "sin anotaciones.\n",
+    .database_error = "error de la base de datos: {}\n",
+
+    .needs_terminal = "el taller necesita una terminal interactiva.\n",
+    .tui_structure = "ESTRUCTURA",
+    .tui_hex = "HEX",
+    .tui_field = "campo",
+    .tui_entropy = "entropía",
+    .tui_keys = "q salir  tab panel  flechas mover  enter abrir  g ir a  a anotar  ? ayuda",
+    .tui_note_prompt = "anotación: ",
+    .tui_note_saved = "anotación guardada",
+    .tui_note_needs_project = "para anotar, registra el archivo con 'lente add'",
+    .tui_goto_prompt = "ir a (decimal o 0x): ",
+    .tui_no_map = "sin mapa: solo vista hexadecimal",
+    .tui_help = "flechas/hjkl mover · enter o espacio abrir y cerrar · tab cambiar de panel · re/av pág desplazar · g ir a un desplazamiento · a anotar el campo · q salir",
+
+    .lab_none = "no hay retos en esta carpeta (se buscan en lab/*.lua).\n",
+    .lab_unknown = "no existe el reto '{}'.\n",
+    .lab_correct = "correcto: {} puntos.\n",
+    .lab_wrong = "todavía no. Vuelve a mirar el archivo.\n",
+    .lab_score = "puntuación: {} de {} puntos, {} de {} retos resueltos.\n",
+}

@@ -1,0 +1,119 @@
+.{
+    .help =
+    \\LENTE {} - a reverse engineering workshop for file formats and binaries
+    \\Static and read-only: LENTE never runs or modifies what it analyses.
+    \\
+    \\Usage: lente <command> [options]
+    \\
+    \\Look at a file
+    \\  info <file>                 type, size, hashes, entropy and protection
+    \\  hex <file>                  hex dump                   [--offset N] [--length N] [--width N]
+    \\  entropy <file>              entropy by blocks          [--block N]
+    \\  strings <file>              ASCII and UTF-16 strings   [--min N] [--ascii] [--utf16]
+    \\  find <file> <pattern>       search bytes ("7F 45 ?? 46") or text with --text
+    \\
+    \\Understand its format
+    \\  map <file>                  apply a map                [--map NAME|FILE.lua] [--maps DIR]
+    \\                                                         [--format tree|paths|json|json-pretty]
+    \\  maps                        list the available maps    [--maps DIR]
+    \\  disasm <file>               disassemble the code the map points at
+    \\                              [--origin own|free_software|authorized] [--name FIELD] [--limit N]
+    \\  open <file>                 open the interactive workshop [--map ...] [--maps DIR]
+    \\
+    \\Project (annotations in lente.db)
+    \\  init                        create the project in the current folder
+    \\  add <file>                  register a target          --origin own|free_software|public_format|authorized
+    \\                                                         [--protection none|encrypted|protected]
+    \\  targets                     list the registered targets
+    \\  note <file> <offset> <length> <label> [comment]
+    \\  notes <file>                list the annotations of a target
+    \\
+    \\Practice lab
+    \\  lab list                    available challenges
+    \\  lab show <id>               statement of a challenge
+    \\  lab check <id> <answer>     check an answer
+    \\  lab score                   local score
+    \\
+    \\Other
+    \\  version                     version of the program and its components
+    \\  help                        this help
+    \\
+    \\Numbers may be decimal or hexadecimal (0x40).
+    \\Exit codes: 0 success, 1 usage or file error, 2 the map could not describe the
+    \\whole file, 3 the analysis stopped because the target is encrypted or protected.
+    \\
+    ,
+
+    .unknown_command = "unknown command: '{}'. Try 'lente help'.\n",
+    .unknown_option = "unknown option: '{}'.\n",
+    .missing_value = "option '{}' needs a value.\n",
+    .missing_argument = "missing argument: {}.\n",
+    .too_many_arguments = "too many arguments: '{}'.\n",
+    .invalid_number = "'{}' is not a valid number.\n",
+    .invalid_choice = "'{}' is not a valid value for {}. Values: {}.\n",
+    .invalid_pattern = "'{}' is not a valid pattern. Example: \"7F 45 ?? 46\".\n",
+
+    .cannot_open = "cannot open '{}': {}.\n",
+    .cannot_read = "cannot read '{}': {}.\n",
+    .protected_stop = "analysis stopped: the target is marked as {} ({}).\nLENTE does not decrypt or bypass protections.\n",
+    .protected_declared = "declared by the analyst",
+
+    .label_file = "file",
+    .label_size = "size",
+    .label_type = "type",
+    .label_map = "map",
+    .label_sha256 = "sha256",
+    .label_crc32 = "crc32",
+    .label_entropy = "entropy",
+    .label_protection = "protection",
+    .label_origin = "origin",
+    .value_unknown = "unknown",
+    .value_none = "none",
+    .value_bytes = "bytes",
+    .value_bits_per_byte = "bits per byte",
+    .not_analysed = "not analysed",
+
+    .no_map_for_file = "there is no map for this type of file. Choose one with --map.\n",
+    .map_not_loaded = "the map '{}' could not be loaded: {}\n",
+    .map_defines_nothing = "'{}' defines no map (lente.map is missing).\n",
+    .map_unknown = "there is no map called '{}'. Use 'lente maps' to list them.\n",
+    .parse_stopped = "the map '{}' stopped at 0x{}: {}\n",
+    .parse_where = "  at {}\n",
+    .no_matches = "no matches.\n",
+    .matches_found = "{} matches.\n",
+
+    .origin_required = "to disassemble you must declare where the binary comes from: --origin own|free_software|authorized,\nor register it first with 'lente add'. LENTE only works on material you are entitled to study.\n",
+    .no_code = "the map marked no code in this file.\n",
+    .code_not_found = "there is no code called '{}'.\n",
+    .disasm_incomplete = "warning: '{}' could not be disassembled completely; it stopped at 0x{}.\n",
+
+    .project_missing = "there is no project here. Create one with 'lente init'.\n",
+    .project_exists = "a project already exists in this folder ({}).\n",
+    .project_created = "project created: {}\n",
+    .target_added = "target registered: {} ({})\n",
+    .target_known = "this file was already registered as '{}'.\n",
+    .target_not_registered = "'{}' is not registered in the project. Use 'lente add'.\n",
+    .note_added = "annotation saved at 0x{} (+{}).\n",
+    .no_targets = "the project has no targets.\n",
+    .no_notes = "no annotations.\n",
+    .database_error = "database error: {}\n",
+
+    .needs_terminal = "the workshop needs an interactive terminal.\n",
+    .tui_structure = "STRUCTURE",
+    .tui_hex = "HEX",
+    .tui_field = "field",
+    .tui_entropy = "entropy",
+    .tui_keys = "q quit  tab pane  arrows move  enter open  g go to  a annotate  ? help",
+    .tui_note_prompt = "annotation: ",
+    .tui_note_saved = "annotation saved",
+    .tui_note_needs_project = "to annotate, register the file with 'lente add'",
+    .tui_goto_prompt = "go to (decimal or 0x): ",
+    .tui_no_map = "no map: hex view only",
+    .tui_help = "arrows/hjkl move · enter or space open and close · tab switch pane · pgup/pgdn scroll · g go to an offset · a annotate the field · q quit",
+
+    .lab_none = "there are no challenges in this folder (they are looked up in lab/*.lua).\n",
+    .lab_unknown = "there is no challenge called '{}'.\n",
+    .lab_correct = "correct: {} points.\n",
+    .lab_wrong = "not yet. Look at the file again.\n",
+    .lab_score = "score: {} of {} points, {} of {} challenges solved.\n",
+}
