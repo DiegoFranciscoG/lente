@@ -1,0 +1,4 @@
+# The project targets Linux and is built inside containers: keep LF everywhere,
+# also when the working copy lives on Windows.
+* text=auto eol=lf
+*.png binary

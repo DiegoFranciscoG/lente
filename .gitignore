@@ -1,0 +1,25 @@
+# ---- Secretos y entorno
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+# ---- Zig
+.zig-cache/
+zig-out/
+zig-pkg/
+# ---- Base de datos de un proyecto LENTE (anotaciones locales)
+*.db
+*.db-wal
+*.db-shm
+# ---- IDE / SO
+.idea/
+*.iml
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
