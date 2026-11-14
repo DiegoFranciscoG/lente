@@ -8,8 +8,11 @@
 //!   T-05 the ELF map agrees with readelf         `zig build elf-check`
 //!   T-06 conditions and computed arrays          this file and the engine tests
 //!   T-07 maps can include maps                   this file and the engine tests
-//!   T-09 protected targets stop the analysis     this file and the engine tests
+//!   T-08 disassembly never writes                disasm.zig and src/disasm/root.zig
+//!   T-09 protected targets stop the analysis     this file, the engine and the database tests
+//!   T-10 the engine works alone as a library     `zig build lib-check`
 //!   T-11 JSON is reproducible                    this file and the engine tests
+//!   T-12 50 MB in under two seconds              performance.zig
 
 const std = @import("std");
 const testing = std.testing;
@@ -21,6 +24,7 @@ const samples = support.samples;
 
 test {
     _ = @import("elf.zig");
+    _ = @import("disasm.zig");
 }
 
 fn expectClean(result: lente.Result) !void {

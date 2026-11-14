@@ -8,10 +8,15 @@ const Allocator = std.mem.Allocator;
 const core = @import("lente_core");
 const lente = @import("lente_engine");
 
+const db = @import("lente_db");
+const disasm = @import("lente_disasm");
+
 pub const args = @import("args.zig");
 pub const messages = @import("messages.zig");
 const analysis = @import("analysis.zig");
 const mapping = @import("mapping.zig");
+const disassembly = @import("disassembly.zig");
+const project = @import("project.zig");
 
 pub const Exit = enum(u8) {
     ok = 0,
@@ -92,6 +97,15 @@ pub const Context = struct {
         ctx.say(ctx.msg.protected_stop, &.{ @tagName(stop.state), reason });
         return error.Protected;
     }
+
+    /// The gate for a command that reads content: it honours both the
+    /// signatures and what the project declares about the file. Returns the
+    /// project record of the file, if it has one.
+    pub fn guard(ctx: *Context, bytes: []const u8) CommandError!?project.Record {
+        const record = try project.lookup(ctx, bytes);
+        try ctx.gate(bytes, if (record) |known| known.protection else .none);
+        return record;
+    }
 };
 
 const Command = struct {
@@ -107,6 +121,13 @@ const commands = [_]Command{
     .{ .name = "find", .run = analysis.find },
     .{ .name = "map", .run = mapping.map },
     .{ .name = "maps", .run = mapping.maps },
+    .{ .name = "disasm", .run = disassembly.command },
+    .{ .name = "scan", .run = project.scan },
+    .{ .name = "init", .run = project.init },
+    .{ .name = "add", .run = project.add },
+    .{ .name = "targets", .run = project.targets },
+    .{ .name = "note", .run = project.note },
+    .{ .name = "notes", .run = project.notes },
     .{ .name = "version", .run = version },
     .{ .name = "help", .run = help },
 };
@@ -116,7 +137,12 @@ fn help(ctx: *Context, _: []const []const u8) CommandError!void {
 }
 
 fn version(ctx: *Context, _: []const []const u8) CommandError!void {
-    try ctx.out.print("lente {s}\nzig {s}\n", .{ lente.version, builtin.zig_version_string });
+    const capstone = disasm.version();
+    try ctx.out.print("lente {s}\nzig {s}\ncapstone {d}.{d}.{d}\nsqlite {s}\n", .{
+        lente.version,           builtin.zig_version_string,
+        capstone.major,          capstone.minor,
+        capstone.patch,          db.sqliteVersion(),
+    });
 }
 
 pub fn dispatch(ctx: *Context, argv: []const []const u8) Exit {
@@ -176,4 +202,6 @@ pub fn run(init: std.process.Init) u8 {
 test {
     _ = args;
     _ = messages;
+    _ = disassembly;
+    _ = project;
 }

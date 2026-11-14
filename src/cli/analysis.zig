@@ -3,6 +3,7 @@
 const std = @import("std");
 const core = @import("lente_core");
 const cli = @import("root.zig");
+const project = @import("project.zig");
 const args = cli.args;
 const Context = cli.Context;
 const CommandError = cli.CommandError;
@@ -51,7 +52,8 @@ pub fn info(ctx: *Context, argv: []const []const u8) CommandError!void {
     try out.print("{X:0>8}\n", .{core.hash.crc32(bytes)});
 
     // Identifying a protected file is fine; measuring its content is not.
-    const stop = core.protection.check(bytes, .none);
+    const record = try project.lookup(ctx, bytes);
+    const stop = core.protection.check(bytes, if (record) |known| known.protection else .none);
     try label(ctx, msg.label_entropy);
     if (stop == null) {
         try out.print("{d:.2} {s}\n", .{ core.entropy.shannon(bytes), msg.value_bits_per_byte });
@@ -60,9 +62,14 @@ pub fn info(ctx: *Context, argv: []const []const u8) CommandError!void {
     }
     try label(ctx, msg.label_protection);
     if (stop) |found| {
-        try out.print("{s} ({s})\n", .{ @tagName(found.state), found.reason });
+        const reason = if (found.declared) msg.protected_declared else found.reason;
+        try out.print("{s} ({s})\n", .{ @tagName(found.state), reason });
     } else {
         try out.print("{s}\n", .{msg.value_none});
+    }
+    if (record) |known| {
+        try label(ctx, msg.label_origin);
+        try out.print("{s}\n", .{known.origin});
     }
 }
 
@@ -75,7 +82,7 @@ pub fn hex(ctx: *Context, argv: []const []const u8) CommandError!void {
     try ctx.expect(parsed, &.{"<file>"}, 0);
     var target = try ctx.openTarget(parsed.positionals[0]);
     defer target.close(ctx.io);
-    try ctx.gate(target.bytes, .none);
+    _ = try ctx.guard(target.bytes);
 
     const size: u64 = target.bytes.len;
     const offset = @min(try ctx.numberOption(parsed, "--offset", 0), size);
@@ -94,7 +101,7 @@ pub fn entropy(ctx: *Context, argv: []const []const u8) CommandError!void {
     try ctx.expect(parsed, &.{"<file>"}, 0);
     var target = try ctx.openTarget(parsed.positionals[0]);
     defer target.close(ctx.io);
-    try ctx.gate(target.bytes, .none);
+    _ = try ctx.guard(target.bytes);
 
     const block = try ctx.numberOption(parsed, "--block", core.defaults.entropy_block_bytes);
     if (block == 0) return ctx.fail(ctx.msg.invalid_number, &.{parsed.get("--block").?});
@@ -121,7 +128,7 @@ pub fn strings(ctx: *Context, argv: []const []const u8) CommandError!void {
     try ctx.expect(parsed, &.{"<file>"}, 0);
     var target = try ctx.openTarget(parsed.positionals[0]);
     defer target.close(ctx.io);
-    try ctx.gate(target.bytes, .none);
+    _ = try ctx.guard(target.bytes);
 
     const min = try ctx.numberOption(parsed, "--min", core.defaults.strings_min_chars);
     // Naming an encoding selects it; naming none selects both.
@@ -150,7 +157,7 @@ pub fn find(ctx: *Context, argv: []const []const u8) CommandError!void {
     try ctx.expect(parsed, &.{ "<file>", "<pattern>" }, 0);
     var target = try ctx.openTarget(parsed.positionals[0]);
     defer target.close(ctx.io);
-    try ctx.gate(target.bytes, .none);
+    _ = try ctx.guard(target.bytes);
 
     const text = parsed.positionals[1];
     var pattern = (if (parsed.has("--text"))

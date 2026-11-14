@@ -11,6 +11,7 @@
     \\  entropy <archivo>           entropía por bloques       [--block N]
     \\  strings <archivo>           cadenas ASCII y UTF-16     [--min N] [--ascii] [--utf16]
     \\  find <archivo> <patrón>     busca bytes ("7F 45 ?? 46") o texto con --text
+    \\  scan <archivo>              hallazgos: direcciones, formatos incrustados, alta entropía
     \\
     \\Entender su formato
     \\  map <archivo>               aplica un mapa             [--map NOMBRE|ARCHIVO.lua] [--maps DIR]
@@ -21,7 +22,7 @@
     \\  open <archivo>              abre el taller interactivo [--map ...] [--maps DIR]
     \\
     \\Proyecto (anotaciones en lente.db)
-    \\  init                        crea el proyecto en la carpeta actual
+    \\  init                        crea el proyecto en la carpeta actual   [--demo]
     \\  add <archivo>               registra un objetivo       --origin own|free_software|public_format|authorized
     \\                                                         [--protection none|encrypted|protected]
     \\  targets                     lista los objetivos registrados

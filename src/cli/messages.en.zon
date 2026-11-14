@@ -11,6 +11,7 @@
     \\  entropy <file>              entropy by blocks          [--block N]
     \\  strings <file>              ASCII and UTF-16 strings   [--min N] [--ascii] [--utf16]
     \\  find <file> <pattern>       search bytes ("7F 45 ?? 46") or text with --text
+    \\  scan <file>                 findings: addresses, embedded formats, high entropy
     \\
     \\Understand its format
     \\  map <file>                  apply a map                [--map NAME|FILE.lua] [--maps DIR]
@@ -21,7 +22,7 @@
     \\  open <file>                 open the interactive workshop [--map ...] [--maps DIR]
     \\
     \\Project (annotations in lente.db)
-    \\  init                        create the project in the current folder
+    \\  init                        create the project in the current folder [--demo]
     \\  add <file>                  register a target          --origin own|free_software|public_format|authorized
     \\                                                         [--protection none|encrypted|protected]
     \\  targets                     list the registered targets
