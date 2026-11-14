@@ -2,3 +2,7 @@
 # also when the working copy lives on Windows.
 * text=auto eol=lf
 *.png binary
+
+# Sample files in the two formats of the project are binary.
+*.mfmt binary
+*.larc binary

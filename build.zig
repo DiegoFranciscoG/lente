@@ -239,6 +239,57 @@ pub fn build(b: *std.Build) void {
     for (sample_artifacts) |artifact| elf_check.addArtifactArg(artifact);
     b.step("elf-check", "Compare the ELF map with readelf on the sample targets").dependOn(&elf_check.step);
 
+    // ---- the engine as a library, and the two programs that embed it -----------------
+    const library = b.addLibrary(.{
+        .name = "lente",
+        .linkage = .static,
+        .root_module = b.createModule(.{
+            .root_source_file = b.path("src/capi.zig"),
+            .target = target,
+            .optimize = optimize,
+            .link_libc = true,
+            .imports = &.{
+                .{ .name = "lente_engine", .module = engine },
+            },
+        }),
+    });
+    b.installArtifact(library);
+    b.installArtifact(zlua.artifact("lua"));
+    b.installFile("lib/include/lente.h", "include/lente.h");
+
+    const example_c = b.addExecutable(.{
+        .name = "minimal",
+        .root_module = b.createModule(.{ .target = target, .optimize = optimize, .link_libc = true }),
+    });
+    example_c.root_module.addCSourceFile(.{
+        .file = b.path("lib/examples/minimal.c"),
+        .flags = &.{ "-std=c11", "-Wall", "-Wextra", "-Werror" },
+    });
+    example_c.root_module.addIncludePath(b.path("lib/include"));
+    example_c.root_module.linkLibrary(library);
+
+    const example_zig = b.addExecutable(.{
+        .name = "minimal-zig",
+        .root_module = b.createModule(.{
+            .root_source_file = b.path("lib/examples/minimal.zig"),
+            .target = target,
+            .optimize = optimize,
+            .imports = &.{
+                .{ .name = "lente_engine", .module = engine },
+            },
+        }),
+    });
+
+    // T-10: both examples against the tool, with nothing but the engine linked.
+    const lib_check = b.addSystemCommand(&.{"sh"});
+    lib_check.addFileArg(b.path("tests/lib/check.sh"));
+    lib_check.addArtifactArg(example_c);
+    lib_check.addArtifactArg(example_zig);
+    lib_check.addArtifactArg(exe);
+    lib_check.addFileArg(b.path("maps/mfmt.lua"));
+    lib_check.addFileArg(b.path("samples/tiles.mfmt"));
+    b.step("lib-check", "Check the engine embedded in the example programs").dependOn(&lib_check.step);
+
     // ---- end-to-end checks of the command line --------------------------------------
     const cli_check = b.addSystemCommand(&.{"sh"});
     cli_check.addFileArg(b.path("tests/cli/check.sh"));
