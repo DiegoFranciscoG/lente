@@ -30,11 +30,11 @@
     \\  note <archivo> <offset> <longitud> <etiqueta> [comentario]
     \\  notes <archivo>             lista las anotaciones de un objetivo
     \\
-    \\Laboratorio de práctica
+    \\Laboratorio de práctica (retos en lab/*.zon; otra carpeta con --lab DIR)
     \\  lab list                    retos disponibles
     \\  lab show <id>               enunciado de un reto
-    \\  lab check <id> <respuesta>  comprueba una respuesta
-    \\  lab score                   puntuación local
+    \\  lab check <id> <respuesta>  comprueba una respuesta (código 1 si no es correcta)
+    \\  lab score                   puntuación guardada en el proyecto
     \\
     \\Otros
     \\  version                     versión del programa y de sus componentes
@@ -119,9 +119,15 @@
     .tui_no_map = "sin mapa: solo vista hexadecimal",
     .tui_help = "flechas/hjkl mover · enter o espacio abrir y cerrar · tab cambiar de panel · re/av pág desplazar · g ir a un desplazamiento · a anotar el campo · q salir",
 
-    .lab_none = "no hay retos en esta carpeta (se buscan en lab/*.lua).\n",
+    .lab_none = "no hay retos en '{}' (se buscan archivos .zon).\n",
     .lab_unknown = "no existe el reto '{}'.\n",
+    .lab_invalid = "el reto '{}' no es válido: {}\n",
     .lab_correct = "correcto: {} puntos.\n",
     .lab_wrong = "todavía no. Vuelve a mirar el archivo.\n",
+    .lab_not_recorded = "no hay un proyecto aquí, así que la puntuación no se guarda. Crea uno con 'lente init'.\n",
+    .lab_already = "ya lo habías resuelto: la puntuación no cambia.\n",
     .lab_score = "puntuación: {} de {} puntos, {} de {} retos resueltos.\n",
+    .label_points = "puntos",
+    .label_question = "pregunta",
+    .label_hint = "pista",
 }

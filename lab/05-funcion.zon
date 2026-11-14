@@ -1,0 +1,16 @@
+.{
+    .title = .{
+        .es = "Una constante escondida en el código",
+        .en = "A constant hidden in the code",
+    },
+    .points = 40,
+    .question = .{
+        .es = "Usa el binario de ejemplo sample-x86_64: 'zig build samples' lo deja en zig-out/samples/ y en la imagen Docker está en /opt/lente/samples/. Su función lente_sample_checksum multiplica el acumulador por una constante en cada vuelta, pero no hay ninguna instrucción de multiplicar. ¿Cuál es la constante? Responde en decimal.",
+        .en = "Use the sample binary sample-x86_64: 'zig build samples' puts it in zig-out/samples/ and the Docker image has it in /opt/lente/samples/. Its function lente_sample_checksum multiplies the accumulator by a constant on every round, yet there is no multiply instruction. What is the constant? Answer in decimal.",
+    },
+    .hint = .{
+        .es = "lente disasm <archivo> --origin own --name lente_sample_checksum. Un desplazamiento a la izquierda multiplica por una potencia de dos; mira qué se resta después.",
+        .en = "lente disasm <file> --origin own --name lente_sample_checksum. A left shift multiplies by a power of two; look at what is subtracted next.",
+    },
+    .answer_sha256 = "eb1e33e8a81b697b75855af6bfcdbcbf7cbbde9f94962ceaec1ed8af21f5a50f",
+}

@@ -1,0 +1,17 @@
+.{
+    .title = .{
+        .es = "Donde LENTE se detiene",
+        .en = "Where LENTE stops",
+    },
+    .points = 10,
+    .file = "files/06-caja.bin",
+    .question = .{
+        .es = "Intenta ver el contenido de este archivo con lente hex. ¿Qué estado de protección le asigna LENTE? Responde con la palabra que muestra lente info.",
+        .en = "Try to see the content of this file with lente hex. What protection state does LENTE give it? Answer with the word lente info shows.",
+    },
+    .hint = .{
+        .es = "Identificar un archivo protegido está bien; abrirlo no es tarea de LENTE.",
+        .en = "Identifying a protected file is fine; opening it is not LENTE's job.",
+    },
+    .answer_sha256 = "954d1bb83d80bb6f6e746b28f0de3ec4c4ed980cfe67ed23a9159cd464ff339a",
+}

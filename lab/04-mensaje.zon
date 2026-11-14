@@ -1,0 +1,17 @@
+.{
+    .title = .{
+        .es = "Texto entre los bytes",
+        .en = "Text among the bytes",
+    },
+    .points = 20,
+    .file = "files/03-album.larc",
+    .question = .{
+        .es = "Una de las entradas del mismo contenedor guarda una frase con una palabra entre corchetes. ¿Qué palabra es?",
+        .en = "One of the entries of the same archive holds a sentence with a word between brackets. What word is it?",
+    },
+    .hint = .{
+        .es = "lente strings saca el texto legible de cualquier archivo.",
+        .en = "lente strings pulls the readable text out of any file.",
+    },
+    .answer_sha256 = "cb207be466ab4c9e71cae1e3f61c3acc41ec3aa4dd3b660729fd81c5fc5f5323",
+}

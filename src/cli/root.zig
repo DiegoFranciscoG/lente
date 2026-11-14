@@ -18,6 +18,7 @@ const mapping = @import("mapping.zig");
 const disassembly = @import("disassembly.zig");
 const project = @import("project.zig");
 const workshop = @import("workshop.zig");
+const lab = @import("lab.zig");
 
 pub const Exit = enum(u8) {
     ok = 0,
@@ -39,6 +40,7 @@ pub const Context = struct {
     out: *Io.Writer,
     err: *Io.Writer,
     msg: *const messages.Messages,
+    language: messages.Language,
     environ: *std.process.Environ.Map,
 
     /// Writes a message to stderr.
@@ -124,6 +126,7 @@ const commands = [_]Command{
     .{ .name = "maps", .run = mapping.maps },
     .{ .name = "disasm", .run = disassembly.command },
     .{ .name = "open", .run = workshop.command },
+    .{ .name = "lab", .run = lab.command },
     .{ .name = "scan", .run = project.scan },
     .{ .name = "init", .run = project.init },
     .{ .name = "add", .run = project.add },
@@ -188,6 +191,7 @@ pub fn run(init: std.process.Init) u8 {
         .out = &out_writer.interface,
         .err = &err_writer.interface,
         .msg = messages.get(language),
+        .language = language,
         .environ = environ,
     };
 
@@ -207,4 +211,5 @@ test {
     _ = disassembly;
     _ = project;
     _ = workshop;
+    _ = lab;
 }

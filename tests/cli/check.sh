@@ -3,17 +3,18 @@
 # the tool promises (protected targets stop, disassembly needs an origin, a
 # hostile map cannot touch the machine, the same input gives the same JSON).
 #
-# usage: check.sh <lente> <sample-binary>...
+# usage: check.sh <lente> <sample-binary>... [<lab-folder>]
 set -u
 
 lente=$1
 shift
-x86= ; arm64= ; object=
+x86= ; arm64= ; object= ; lab=
 for file in "$@"; do
   case "$(basename "$file")" in
     sample-x86_64) x86=$file ;;
     sample-aarch64) arm64=$file ;;
     sample-object*) object=$file ;;
+    lab) lab=$(cd "$file" && pwd) ;;
   esac
 done
 
@@ -347,6 +348,60 @@ run "demo targets" 0 "$lente" targets
 has out "samples/checksum-x86_64" "demo target"
 has out "samples/vault.bin" "demo protected target"
 cd ..
+
+# ---- practice lab ------------------------------------------------------------------------
+if [ -n "$lab" ]; then
+  mkdir labwork && cd labwork
+  cp -r "$lab" lab
+  run "lab list" 0 "$lente" lab list
+  has out "[ ] 01-firma" "challenges listed, none solved"
+  has out "Where LENTE stops" "titles in the language of the user"
+  run "lab show" 0 "$lente" lab show 02-pixeles
+  has out "file        lab/files/02-mosaico.mfmt" "file of the challenge"
+  has out "question    How many pixels" "question"
+  run "lab show of an unknown challenge" 1 "$lente" lab show 99-nope
+  run "lab without an action" 1 "$lente" lab
+  run "lab with an unknown action" 1 "$lente" lab cheat
+  run "lab check, wrong answer" 1 "$lente" lab check 01-firma png
+  has out "not yet" "wrong answer message"
+  run "lab check without a project" 0 "$lente" lab check 01-firma " MFMT "
+  has out "correct: 10 points" "answers are normalised"
+  has out "the score is not kept" "no project, no score"
+  run "lab score without a project" 1 "$lente" lab score
+  run "init for the lab" 0 "$lente" init
+
+  # Each challenge solved with LENTE itself, as a student would.
+  "$lente" info lab/files/01-desconocido >out 2>&1
+  answer=$(awk '$1 == "type" { print $2 }' out)
+  run "lab check 01" 0 "$lente" lab check 01-firma "$answer"
+  "$lente" map lab/files/02-mosaico.mfmt --format paths >out 2>&1
+  width=$(awk -F '\t' '$1 == "mfmt.width" { print $5 }' out)
+  height=$(awk -F '\t' '$1 == "mfmt.height" { print $5 }' out)
+  run "lab check 02" 0 "$lente" lab check 02-pixeles "$((width * height))"
+  "$lente" map lab/files/03-album.larc --format paths >out 2>&1
+  image=$(awk -F '\t' '$1 ~ /\.kind$/ && $6 == "MFMT" { sub(/\.kind$/, "", $1); print $1 }' out)
+  name=$(awk -F '\t' -v entry="$image.name" '$1 == entry { gsub(/"/, "", $5); print $5 }' out)
+  run "lab check 03" 0 "$lente" lab check 03-contenedor "$name"
+  word=$("$lente" strings lab/files/03-album.larc | sed -n 's/.*\[\(.*\)\].*/\1/p')
+  run "lab check 04" 0 "$lente" lab check 04-mensaje "$word"
+  "$lente" info lab/files/06-caja.bin >out 2>&1
+  state=$(awk '$1 == "protection" { print $2 }' out)
+  run "lab check 06" 0 "$lente" lab check 06-limite "$state"
+  run "lab check 06 again" 0 "$lente" lab check 06-limite "$state"
+  has out "already solved" "the first answer is the one that counts"
+  run "lab score" 0 "$lente" lab score
+  has out "score: 80 of 120 points, 5 of 6 challenges solved" "score kept in the project"
+  run "lab list after solving" 0 "$lente" lab list
+  has out "[x] 01-firma" "solved challenges are marked"
+  has out "[ ] 05-funcion" "the rest are not"
+
+  # A broken challenge is reported, not half loaded.
+  printf '.{ .title = 3 }\n' >lab/07-roto.zon
+  run "lab with a broken challenge" 1 "$lente" lab list
+  has err "the challenge '07-roto' is not valid" "broken challenge named"
+  run "lab in an empty folder" 1 "$lente" lab list --lab files-only
+  cd ..
+fi
 
 # ---- T-01: nothing above changed a single byte of the files that were analysed ----------
 after=$(sha256sum target target-arm64 target.o image.mfmt secret.enc)

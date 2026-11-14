@@ -1,0 +1,17 @@
+.{
+    .title = .{
+        .es = "Leer una cabecera",
+        .en = "Reading a header",
+    },
+    .points = 20,
+    .file = "files/02-mosaico.mfmt",
+    .question = .{
+        .es = "¿Cuántos píxeles tiene esta imagen (ancho por alto)? Responde en decimal.",
+        .en = "How many pixels does this image have (width times height)? Answer in decimal.",
+    },
+    .hint = .{
+        .es = "lente map aplica el mapa del formato; los campos width y height dicen el tamaño.",
+        .en = "lente map applies the map of the format; the width and height fields give the size.",
+    },
+    .answer_sha256 = "44c8031cb036a7350d8b9b8603af662a4b9cdbd2f96e8d5de5af435c9c35da69",
+}

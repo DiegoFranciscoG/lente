@@ -1,0 +1,17 @@
+.{
+    .title = .{
+        .es = "Un formato dentro de otro",
+        .en = "A format inside another",
+    },
+    .points = 20,
+    .file = "files/03-album.larc",
+    .question = .{
+        .es = "Este contenedor guarda tres entradas y solo una es una imagen. ¿Cómo se llama esa entrada?",
+        .en = "This archive holds three entries and only one is an image. What is that entry called?",
+    },
+    .hint = .{
+        .es = "El mapa del contenedor entrega cada imagen al mapa de imágenes: busca el campo kind.",
+        .en = "The archive map hands each image to the image map: look at the kind field.",
+    },
+    .answer_sha256 = "470e02702c6ede722dc8eb0be9299d0549cc1f65ae66a6fa4848979f3adebe11",
+}

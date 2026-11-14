@@ -13,7 +13,7 @@ const bar_width = 32;
 
 /// "label       value": labels are padded by characters, not by bytes, so
 /// accented ones line up too.
-fn label(ctx: *Context, text: []const u8) CommandError!void {
+pub fn label(ctx: *Context, text: []const u8) CommandError!void {
     const shown = std.unicode.utf8CountCodepoints(text) catch text.len;
     try ctx.out.writeAll(text);
     try ctx.out.splatByteAll(' ', if (shown >= label_width) 1 else label_width - shown);

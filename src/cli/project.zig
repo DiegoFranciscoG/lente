@@ -29,7 +29,7 @@ fn exists(ctx: *Context) bool {
     return true;
 }
 
-fn failDatabase(ctx: *Context, database: ?*const db.Database, err: db.Error) CommandError {
+pub fn failDatabase(ctx: *Context, database: ?*const db.Database, err: db.Error) CommandError {
     if (err == error.OutOfMemory) return error.OutOfMemory;
     const detail = if (database) |open_database| open_database.message() else @errorName(err);
     return ctx.fail(ctx.msg.database_error, &.{detail});

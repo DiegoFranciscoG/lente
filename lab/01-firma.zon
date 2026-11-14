@@ -1,0 +1,17 @@
+.{
+    .title = .{
+        .es = "Una firma sin extensión",
+        .en = "A signature without an extension",
+    },
+    .points = 10,
+    .file = "files/01-desconocido",
+    .question = .{
+        .es = "Este archivo no tiene extensión que delate su formato. ¿Qué formato es? Responde con el nombre corto que da LENTE.",
+        .en = "This file has no extension to give its format away. What format is it? Answer with the short name LENTE gives.",
+    },
+    .hint = .{
+        .es = "lente info mira los primeros bytes: los números mágicos.",
+        .en = "lente info looks at the first bytes: the magic numbers.",
+    },
+    .answer_sha256 = "245e97dd433f776c4fcdf39e5ac0c55aeb804ebcd56b5ce56808432991d6976e",
+}

@@ -91,16 +91,7 @@ pub fn build(b: *std.Build) void {
         .optimize = optimize,
         .lang = .lua55,
     });
-    const engine = b.addModule("lente_engine", .{
-        .root_source_file = b.path("src/engine/root.zig"),
-        .target = target,
-        .optimize = optimize,
-        .link_libc = true,
-        .imports = &.{
-            .{ .name = "zlua", .module = zlua.module("zlua") },
-        },
-    });
-    engine.addOptions("build_options", options);
+    const engine = engineModule(b, "lente_engine", zlua, target, optimize, options);
     addTests(b, test_step, "test-engine", "Run the map engine tests", engine);
 
     // ---- disasm: Capstone compiled from the pinned sources, read-only -----------
@@ -171,6 +162,7 @@ pub fn build(b: *std.Build) void {
     });
     db.linkLibrary(sqlite_lib);
     db.addAnonymousImport("migration_v1", .{ .root_source_file = b.path("migrations/V1__initial_schema.sql") });
+    db.addAnonymousImport("migration_v2", .{ .root_source_file = b.path("migrations/V2__lab.sql") });
     db.addAnonymousImport("seed_demo", .{ .root_source_file = b.path("seeds/demo.sql") });
     addTests(b, test_step, "test-db", "Run the project database tests", db);
 
@@ -304,12 +296,61 @@ pub fn build(b: *std.Build) void {
     lib_check.addFileArg(b.path("samples/tiles.mfmt"));
     b.step("lib-check", "Check the engine embedded in the example programs").dependOn(&lib_check.step);
 
+    // ---- T-12: performance, always measured on an optimised build ---------------------
+    const fast_zlua = b.dependency("zlua", .{ .target = target, .optimize = .ReleaseSafe, .lang = .lua55 });
+    const bench = b.addExecutable(.{
+        .name = "bench",
+        .root_module = b.createModule(.{
+            .root_source_file = b.path("tests/perf/bench.zig"),
+            .target = target,
+            .optimize = .ReleaseSafe,
+            .imports = &.{
+                .{ .name = "lente_core", .module = b.createModule(.{
+                    .root_source_file = b.path("src/core/root.zig"),
+                    .target = target,
+                    .optimize = .ReleaseSafe,
+                }) },
+                .{ .name = "lente_engine", .module = engineModule(b, null, fast_zlua, target, .ReleaseSafe, options) },
+            },
+        }),
+    });
+    addMaps(b, bench.root_module);
+    const run_bench = b.addRunArtifact(bench);
+    run_bench.has_side_effects = true;
+    b.step("perf", "T-12: parse 50 MB with a typical map in under two seconds").dependOn(&run_bench.step);
+
     // ---- end-to-end checks of the command line --------------------------------------
     const cli_check = b.addSystemCommand(&.{"sh"});
     cli_check.addFileArg(b.path("tests/cli/check.sh"));
     cli_check.addArtifactArg(exe);
     for (sample_artifacts) |artifact| cli_check.addArtifactArg(artifact);
+    cli_check.addDirectoryArg(b.path("lab"));
     b.step("cli-check", "Run the end-to-end checks of the lente command").dependOn(&cli_check.step);
+}
+
+/// The map engine and the Lua it embeds. The performance test builds a
+/// second copy with optimisations on, whatever the rest of the build uses.
+/// With a name the module is public, so other packages can import it.
+fn engineModule(
+    b: *std.Build,
+    name: ?[]const u8,
+    zlua: *std.Build.Dependency,
+    target: std.Build.ResolvedTarget,
+    optimize: std.builtin.Optimize,
+    options: *std.Build.Step.Options,
+) *std.Build.Module {
+    const create_options: std.Build.Module.CreateOptions = .{
+        .root_source_file = b.path("src/engine/root.zig"),
+        .target = target,
+        .optimize = optimize,
+        .link_libc = true,
+        .imports = &.{
+            .{ .name = "zlua", .module = zlua.module("zlua") },
+        },
+    };
+    const module = if (name) |public| b.addModule(public, create_options) else b.createModule(create_options);
+    module.addOptions("build_options", options);
+    return module;
 }
 
 fn addMaps(b: *std.Build, module: *std.Build.Module) void {

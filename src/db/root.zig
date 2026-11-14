@@ -23,6 +23,7 @@ const Migration = struct { version: i64, sql: [:0]const u8 };
 
 const migrations = [_]Migration{
     .{ .version = 1, .sql = @embedFile("migration_v1") },
+    .{ .version = 2, .sql = @embedFile("migration_v2") },
 };
 
 /// Version of the schema this build understands.
@@ -98,6 +99,12 @@ pub const NewMapRun = struct {
 };
 
 pub const Catalog = enum { origin_kind, protection_state, finding_kind, run_status };
+
+pub const Solved = struct {
+    challenge_id: []const u8,
+    points: u32,
+    solved_at: []const u8,
+};
 
 fn check(status: c_int) Error!void {
     return switch (status & 0xFF) {
@@ -444,6 +451,35 @@ pub const Database = struct {
         try statement.optionalText(8, new.error_message);
         try statement.run();
         return c.sqlite3_last_insert_rowid(db.handle);
+    }
+
+    // ---- practice lab -------------------------------------------------------
+
+    /// Records a solved challenge. Returns false when it was already solved:
+    /// the first correct answer is the one that counts.
+    pub fn recordSolved(db: *const Database, challenge_id: []const u8, points: u32) Error!bool {
+        const statement: Statement = try .init(db,
+            "INSERT INTO lab_result (challenge_id, points, solved_at) VALUES (?1, ?2, " ++ now ++ ") " ++
+            "ON CONFLICT (challenge_id) DO NOTHING");
+        defer statement.deinit();
+        try statement.text(1, challenge_id);
+        try statement.int(2, points);
+        try statement.run();
+        return c.sqlite3_changes(db.handle) == 1;
+    }
+
+    pub fn listSolved(db: *const Database, arena: Allocator) Error![]const Solved {
+        const statement: Statement = try .init(db, "SELECT challenge_id, points, solved_at FROM lab_result ORDER BY challenge_id");
+        defer statement.deinit();
+        var solved: std.ArrayList(Solved) = .empty;
+        while (try statement.step()) {
+            try solved.append(arena, .{
+                .challenge_id = try statement.columnText(arena, 0),
+                .points = @intCast(statement.columnUnsigned(1)),
+                .solved_at = try statement.columnText(arena, 2),
+            });
+        }
+        return solved.toOwnedSlice(arena);
     }
 
     pub fn countMapRuns(db: *const Database, target_id: i64) Error!i64 {

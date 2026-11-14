@@ -94,9 +94,15 @@ pub const Messages = struct {
     // Practice lab
     lab_none: []const u8,
     lab_unknown: []const u8,
+    lab_invalid: []const u8,
     lab_correct: []const u8,
     lab_wrong: []const u8,
+    lab_not_recorded: []const u8,
+    lab_already: []const u8,
     lab_score: []const u8,
+    label_points: []const u8,
+    label_question: []const u8,
+    label_hint: []const u8,
 };
 
 pub const es: Messages = @import("messages.es.zon");

@@ -236,6 +236,58 @@ test "the demo seed fits the schema" {
     try testing.expectEqual(@as(usize, 3), (try db.listTargets(arena.allocator())).len);
 }
 
+test "the lab keeps the first correct answer of each challenge" {
+    var db = try Database.openMemory();
+    defer db.close();
+    var arena: std.heap.ArenaAllocator = .init(testing.allocator);
+    defer arena.deinit();
+
+    try testing.expect(try db.recordSolved("02-pixels", 20));
+    try testing.expect(try db.recordSolved("01-signature", 10));
+    // Solving it again changes nothing, not even the points.
+    try testing.expect(!try db.recordSolved("02-pixels", 999));
+
+    const solved = try db.listSolved(arena.allocator());
+    try testing.expectEqual(@as(usize, 2), solved.len);
+    try testing.expectEqualStrings("01-signature", solved[0].challenge_id);
+    try testing.expectEqual(@as(u32, 20), solved[1].points);
+    try testing.expectEqual(@as(usize, 20), solved[1].solved_at.len);
+
+    // Identifiers are file names of the lab, and points have a range.
+    try testing.expectError(error.Constraint, db.recordSolved("Bad Id", 10));
+    try testing.expectError(error.Constraint, db.recordSolved("", 10));
+    try testing.expectError(error.Constraint, db.recordSolved("03-zero", 0));
+    try testing.expectError(error.Constraint, db.recordSolved("03-huge", 1001));
+}
+
+test "a version 1 database is upgraded to the current schema in place" {
+    const gpa = testing.allocator;
+    const io = testing.io;
+    var tmp = testing.tmpDir(.{});
+    defer tmp.cleanup();
+    const folder = try tmp.dir.realPathFileAlloc(io, ".", gpa);
+    defer gpa.free(folder);
+    const path = try std.fmt.allocPrintSentinel(gpa, "{s}/old.db", .{folder}, 0);
+    defer gpa.free(path);
+
+    // A file as version 1 of LENTE left it: the first migration only.
+    {
+        var db = try Database.open(path, .create);
+        defer db.close();
+        _ = try addSample(&db);
+        try db.runScript("DROP TABLE lab_result; PRAGMA user_version = 1;");
+        try testing.expectEqual(@as(i64, 1), try db.userVersion());
+    }
+    var db = try Database.open(path, .existing);
+    defer db.close();
+    var arena: std.heap.ArenaAllocator = .init(gpa);
+    defer arena.deinit();
+    try testing.expectEqual(db_module.schema_version, try db.userVersion());
+    // The data of version 1 is still there and the new table works.
+    try testing.expect((try db.findTarget(arena.allocator(), sample_sha)) != null);
+    try testing.expect(try db.recordSolved("01-signature", 10));
+}
+
 test "a database file keeps its data and its schema version between runs" {
     const gpa = testing.allocator;
     const io = testing.io;

@@ -30,11 +30,11 @@
     \\  note <file> <offset> <length> <label> [comment]
     \\  notes <file>                list the annotations of a target
     \\
-    \\Practice lab
+    \\Practice lab (challenges in lab/*.zon; another folder with --lab DIR)
     \\  lab list                    available challenges
     \\  lab show <id>               statement of a challenge
-    \\  lab check <id> <answer>     check an answer
-    \\  lab score                   local score
+    \\  lab check <id> <answer>     check an answer (exit code 1 when it is wrong)
+    \\  lab score                   score kept in the project
     \\
     \\Other
     \\  version                     version of the program and its components
@@ -119,9 +119,15 @@
     .tui_no_map = "no map: hex view only",
     .tui_help = "arrows/hjkl move · enter or space open and close · tab switch pane · pgup/pgdn scroll · g go to an offset · a annotate the field · q quit",
 
-    .lab_none = "there are no challenges in this folder (they are looked up in lab/*.lua).\n",
+    .lab_none = "there are no challenges in '{}' (.zon files are looked up).\n",
     .lab_unknown = "there is no challenge called '{}'.\n",
+    .lab_invalid = "the challenge '{}' is not valid: {}\n",
     .lab_correct = "correct: {} points.\n",
     .lab_wrong = "not yet. Look at the file again.\n",
+    .lab_not_recorded = "there is no project here, so the score is not kept. Create one with 'lente init'.\n",
+    .lab_already = "you had already solved it: the score does not change.\n",
     .lab_score = "score: {} of {} points, {} of {} challenges solved.\n",
+    .label_points = "points",
+    .label_question = "question",
+    .label_hint = "hint",
 }

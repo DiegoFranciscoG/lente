@@ -6,3 +6,7 @@
 # Sample files in the two formats of the project are binary.
 *.mfmt binary
 *.larc binary
+
+# Data files of the practice lab.
+lab/files/* binary
+lab/files/*.sh text eol=lf
