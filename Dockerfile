@@ -11,10 +11,11 @@ ARG DEBIAN_IMAGE=debian:13.7-slim@sha256:a72b4433de1cf7d6bae0c4cee74d0547f58601a
 # ---------------------------------------------------------------------------
 FROM ${DEBIAN_IMAGE} AS toolchain
 
+# binutils cross-check the ELF map and the disassembler; kcov measures coverage.
 RUN apt-get update \
  && apt-get install -y --no-install-recommends \
       ca-certificates curl xz-utils \
-      binutils-x86-64-linux-gnu binutils-aarch64-linux-gnu \
+      binutils-x86-64-linux-gnu binutils-aarch64-linux-gnu kcov \
  && rm -rf /var/lib/apt/lists/*
 
 COPY toolchain.env scripts/install-zig.sh scripts/seed-lua.sh /opt/toolchain/

@@ -75,7 +75,7 @@ pub fn build(b: *std.Build) void {
     const options = b.addOptions();
     options.addOption([]const u8, "version", manifest.version);
 
-    const test_step = b.step("test", "Run every test");
+    var suite: Suite = .{ .b = b, .all = b.step("test", "Run every test") };
 
     // ---- core: read-only file loading and the basic views -----------------
     const core = b.addModule("lente_core", .{
@@ -83,7 +83,7 @@ pub fn build(b: *std.Build) void {
         .target = target,
         .optimize = optimize,
     });
-    addTests(b, test_step, "test-core", "Run the file core tests", core);
+    suite.add("test-core", "Run the file core tests", core);
 
     // ---- engine: Lua maps in a sandbox, independent of everything else ------
     const zlua = b.dependency("zlua", .{
@@ -92,7 +92,7 @@ pub fn build(b: *std.Build) void {
         .lang = .lua55,
     });
     const engine = engineModule(b, "lente_engine", zlua, target, optimize, options);
-    addTests(b, test_step, "test-engine", "Run the map engine tests", engine);
+    suite.add("test-engine", "Run the map engine tests", engine);
 
     // ---- disasm: Capstone compiled from the pinned sources, read-only -----------
     const translate_c = b.dependency("translate_c", .{});
@@ -130,7 +130,7 @@ pub fn build(b: *std.Build) void {
         },
     });
     disasm.linkLibrary(capstone_lib);
-    addTests(b, test_step, "test-disasm", "Run the disassembler tests", disasm);
+    suite.add("test-disasm", "Run the disassembler tests", disasm);
 
     // ---- db: SQLite compiled from the pinned amalgamation -----------------------
     const sqlite_dep = b.dependency("sqlite", .{});
@@ -164,7 +164,7 @@ pub fn build(b: *std.Build) void {
     db.addAnonymousImport("migration_v1", .{ .root_source_file = b.path("migrations/V1__initial_schema.sql") });
     db.addAnonymousImport("migration_v2", .{ .root_source_file = b.path("migrations/V2__lab.sql") });
     db.addAnonymousImport("seed_demo", .{ .root_source_file = b.path("seeds/demo.sql") });
-    addTests(b, test_step, "test-db", "Run the project database tests", db);
+    suite.add("test-db", "Run the project database tests", db);
 
     // ---- tui: the workshop; only terminal.zig knows about libvaxis ---------------
     const vaxis = b.dependency("vaxis", .{ .target = target, .optimize = optimize });
@@ -177,7 +177,7 @@ pub fn build(b: *std.Build) void {
             .{ .name = "vaxis", .module = vaxis.module("vaxis") },
         },
     });
-    addTests(b, test_step, "test-tui", "Run the workshop tests", tui);
+    suite.add("test-tui", "Run the workshop tests", tui);
 
     // ---- sample targets ------------------------------------------------------
     const sample_paths = b.addOptions();
@@ -221,7 +221,7 @@ pub fn build(b: *std.Build) void {
     addMaps(b, exe_module);
     const exe = b.addExecutable(.{ .name = "lente", .root_module = exe_module });
     b.installArtifact(exe);
-    addTests(b, test_step, "test-cli", "Run the command-line tests", exe_module);
+    suite.add("test-cli", "Run the command-line tests", exe_module);
 
     // ---- integration tests: the numbered project tests -------------------------
     const integration = b.createModule(.{
@@ -236,7 +236,7 @@ pub fn build(b: *std.Build) void {
     });
     integration.addOptions("samples", sample_paths);
     addMaps(b, integration);
-    addTests(b, test_step, "test-integration", "Run the integration tests", integration);
+    suite.add("test-integration", "Run the integration tests", integration);
 
     // ---- T-05: the ELF map against readelf --------------------------------------
     const elf_check = b.addSystemCommand(&.{"sh"});
@@ -326,6 +326,25 @@ pub fn build(b: *std.Build) void {
     for (sample_artifacts) |artifact| cli_check.addArtifactArg(artifact);
     cli_check.addDirectoryArg(b.path("lab"));
     b.step("cli-check", "Run the end-to-end checks of the lente command").dependOn(&cli_check.step);
+
+    // ---- coverage: kcov over the tests and the end-to-end checks ------------------------
+    // kcov reads the debug information LLVM writes, so these copies use it.
+    const coverage = b.addSystemCommand(&.{"sh"});
+    coverage.addFileArg(b.path("tests/coverage/run.sh"));
+    const report = coverage.addOutputDirectoryArg("coverage");
+    coverage.addDirectoryArg(b.path("src"));
+    coverage.addArtifactArg(b.addExecutable(.{ .name = "lente", .root_module = exe_module, .use_llvm = true }));
+    coverage.addFileArg(b.path("tests/cli/check.sh"));
+    coverage.addDirectoryArg(b.path("lab"));
+    coverage.addArg("--tests");
+    for (suite.modules.items) |entry| {
+        coverage.addArtifactArg(b.addTest(.{ .name = entry.name, .root_module = entry.module, .use_llvm = true }));
+    }
+    coverage.addArg("--samples");
+    for (sample_artifacts) |artifact| coverage.addArtifactArg(artifact);
+    coverage.has_side_effects = true;
+    const install_report = b.addInstallDirectory(.{ .source_dir = report, .install_dir = .prefix, .install_subdir = "coverage" });
+    b.step("coverage", "Measure line coverage with kcov (needs ptrace, see tests/coverage/run.sh)").dependOn(&install_report.step);
 }
 
 /// The map engine and the Lua it embeds. The performance test builds a
@@ -361,15 +380,21 @@ fn addMaps(b: *std.Build, module: *std.Build.Module) void {
     }
 }
 
-fn addTests(
+/// Every test binary of the build, kept so the coverage step can build its
+/// own copies of them.
+const Suite = struct {
     b: *std.Build,
     all: *std.Build.Step,
-    name: []const u8,
-    description: []const u8,
-    module: *std.Build.Module,
-) void {
-    const tests = b.addTest(.{ .name = name, .root_module = module });
-    const run = b.addRunArtifact(tests);
-    b.step(name, description).dependOn(&run.step);
-    all.dependOn(&run.step);
-}
+    modules: std.ArrayList(Entry) = .empty,
+
+    const Entry = struct { name: []const u8, module: *std.Build.Module };
+
+    fn add(suite: *Suite, name: []const u8, description: []const u8, module: *std.Build.Module) void {
+        const b = suite.b;
+        const tests = b.addTest(.{ .name = name, .root_module = module });
+        const run = b.addRunArtifact(tests);
+        b.step(name, description).dependOn(&run.step);
+        suite.all.dependOn(&run.step);
+        suite.modules.append(b.allocator, .{ .name = name, .module = module }) catch @panic("out of memory");
+    }
+};
