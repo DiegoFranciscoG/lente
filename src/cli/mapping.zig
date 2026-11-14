@@ -130,7 +130,7 @@ pub fn reportFailure(ctx: *Context, result: lente.Result) CommandError!void {
 
 /// Keeps a trace of the parse in the project, when the file belongs to one.
 /// A failure to write the trace does not hide the result of the parse.
-fn recordRun(ctx: *Context, record: project.Record, loaded: *const Loaded, result: lente.Result) CommandError!void {
+pub fn recordRun(ctx: *Context, record: project.Record, loaded: *const Loaded, result: lente.Result) CommandError!void {
     var database = (try project.open(ctx)) orelse return;
     defer database.close();
     const failure = result.failure;

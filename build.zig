@@ -174,6 +174,19 @@ pub fn build(b: *std.Build) void {
     db.addAnonymousImport("seed_demo", .{ .root_source_file = b.path("seeds/demo.sql") });
     addTests(b, test_step, "test-db", "Run the project database tests", db);
 
+    // ---- tui: the workshop; only terminal.zig knows about libvaxis ---------------
+    const vaxis = b.dependency("vaxis", .{ .target = target, .optimize = optimize });
+    const tui = b.addModule("lente_tui", .{
+        .root_source_file = b.path("src/tui/root.zig"),
+        .target = target,
+        .optimize = optimize,
+        .imports = &.{
+            .{ .name = "lente_engine", .module = engine },
+            .{ .name = "vaxis", .module = vaxis.module("vaxis") },
+        },
+    });
+    addTests(b, test_step, "test-tui", "Run the workshop tests", tui);
+
     // ---- sample targets ------------------------------------------------------
     const sample_paths = b.addOptions();
     const samples_step = b.step("samples", "Build the sample targets into zig-out/samples");
@@ -210,6 +223,7 @@ pub fn build(b: *std.Build) void {
             .{ .name = "lente_engine", .module = engine },
             .{ .name = "lente_disasm", .module = disasm },
             .{ .name = "lente_db", .module = db },
+            .{ .name = "lente_tui", .module = tui },
         },
     });
     addMaps(b, exe_module);

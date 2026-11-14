@@ -17,6 +17,7 @@ const analysis = @import("analysis.zig");
 const mapping = @import("mapping.zig");
 const disassembly = @import("disassembly.zig");
 const project = @import("project.zig");
+const workshop = @import("workshop.zig");
 
 pub const Exit = enum(u8) {
     ok = 0,
@@ -38,7 +39,7 @@ pub const Context = struct {
     out: *Io.Writer,
     err: *Io.Writer,
     msg: *const messages.Messages,
-    environ: *const std.process.Environ.Map,
+    environ: *std.process.Environ.Map,
 
     /// Writes a message to stderr.
     pub fn say(ctx: *Context, template: []const u8, values: []const []const u8) void {
@@ -122,6 +123,7 @@ const commands = [_]Command{
     .{ .name = "map", .run = mapping.map },
     .{ .name = "maps", .run = mapping.maps },
     .{ .name = "disasm", .run = disassembly.command },
+    .{ .name = "open", .run = workshop.command },
     .{ .name = "scan", .run = project.scan },
     .{ .name = "init", .run = project.init },
     .{ .name = "add", .run = project.add },
@@ -204,4 +206,5 @@ test {
     _ = messages;
     _ = disassembly;
     _ = project;
+    _ = workshop;
 }

@@ -19,7 +19,8 @@
     \\  maps                        list the available maps    [--maps DIR]
     \\  disasm <file>               disassemble the code the map points at
     \\                              [--origin own|free_software|authorized] [--name FIELD] [--limit N]
-    \\  open <file>                 open the interactive workshop [--map ...] [--maps DIR]
+    \\  open <file>                 open the interactive workshop [--map ...] [--maps DIR] [--origin KIND]
+    \\                              without a terminal: [--render WIDTHxHEIGHT] [--keys KEYS] [--svg]
     \\
     \\Project (annotations in lente.db)
     \\  init                        create the project in the current folder [--demo]
@@ -100,8 +101,14 @@
     .database_error = "database error: {}\n",
 
     .needs_terminal = "the workshop needs an interactive terminal.\n",
+    .invalid_size = "'{}' is not a valid size. Example: 100x30.\n",
     .tui_structure = "STRUCTURE",
     .tui_hex = "HEX",
+    .tui_code = "CODE",
+    .tui_too_small = "the terminal is too small: at least 78 columns and 12 rows are needed",
+    .tui_bad_offset = "that offset is not in the file",
+    .tui_code_needs_origin = "to see the code declare the origin: lente open <file> --origin own",
+    .tui_not_code = "this field is not code",
     .tui_field = "field",
     .tui_entropy = "entropy",
     .tui_keys = "q quit  tab pane  arrows move  enter open  g go to  a annotate  ? help",

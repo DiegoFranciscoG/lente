@@ -250,6 +250,44 @@ compare_objdump() {
 compare_objdump x86_64-linux-gnu target listing-x86
 compare_objdump aarch64-linux-gnu target-arm64 listing-arm64
 
+# ---- workshop --------------------------------------------------------------------------
+run "workshop without a terminal" 1 "$lente" open target
+has err "needs an interactive terminal" "a terminal is required"
+run "render a frame" 0 env LANG=C.UTF-8 "$lente" open target --render 100x20
+has out "LENTE" "brand in the title bar"
+has out "[STRUCTURE]" "the pane with the keyboard is marked"
+has out "7F 45 4C 46" "bytes of the file"
+run "render after scripted keys" 0 env LANG=C.UTF-8 "$lente" open target --render 100x20 --keys "<down><right><down><down>"
+has out "elf.header.e_type = 2 EXEC" "selected field in the detail line"
+has out "[02 00]" "selected bytes between brackets"
+run "render in plain ASCII" 0 env LANG=C "$lente" open target --render 100x20
+if LC_ALL=C grep -q '[^ -~]' out; then bad "ASCII mode printed something outside ASCII"; else ok; fi
+run "render as a picture" 0 "$lente" open target --render 100x20 --svg
+has out "<svg xmlns" "SVG output"
+run "bad size" 1 "$lente" open target --render huge
+has err "is not a valid size" "bad size message"
+run "workshop with an origin that does not allow code" 1 "$lente" open target --origin stolen --render 100x20
+run "workshop on an encrypted file" 3 "$lente" open secret.enc --render 100x20
+run "workshop without a map" 0 "$lente" open notes.txt --render 100x16
+has out "no map: hex view only" "bytes are shown without a map"
+
+# The real thing, on a pseudo-terminal: it starts, draws, and leaves on q.
+if command -v script >/dev/null 2>&1; then
+  (
+    timeout 3 tail -f /dev/null
+    printf 'j'
+    timeout 1 tail -f /dev/null
+    printf 'q'
+  ) | timeout 30 script -qec "stty rows 30 cols 120; LANG=C.UTF-8 TERM=xterm-256color $lente open target" /dev/null >tty.out 2>&1
+  status=$?
+  if [ "$status" -eq 0 ]; then ok; else bad "the workshop did not leave cleanly on a terminal (exit code $status)"; fi
+  sed 's/\x1b\[[0-9;?]*[a-zA-Z]//g' tty.out | tr -d '\r' >tty.txt
+  has tty.txt "LENTE" "title drawn on the terminal"
+  has tty.out "1049l" "the screen is restored on the way out"
+else
+  echo "note: script is not installed; the terminal run was skipped" >&2
+fi
+
 # ---- project ---------------------------------------------------------------------------
 run "targets without a project" 1 "$lente" targets
 has err "there is no project here" "project is required"

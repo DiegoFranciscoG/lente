@@ -19,7 +19,8 @@
     \\  maps                        lista los mapas disponibles [--maps DIR]
     \\  disasm <archivo>            desensambla el código que marca el mapa
     \\                              [--origin own|free_software|authorized] [--name CAMPO] [--limit N]
-    \\  open <archivo>              abre el taller interactivo [--map ...] [--maps DIR]
+    \\  open <archivo>              abre el taller interactivo [--map ...] [--maps DIR] [--origin TIPO]
+    \\                              sin terminal: [--render ANCHOxALTO] [--keys TECLAS] [--svg]
     \\
     \\Proyecto (anotaciones en lente.db)
     \\  init                        crea el proyecto en la carpeta actual   [--demo]
@@ -100,8 +101,14 @@
     .database_error = "error de la base de datos: {}\n",
 
     .needs_terminal = "el taller necesita una terminal interactiva.\n",
+    .invalid_size = "'{}' no es un tamaño válido. Ejemplo: 100x30.\n",
     .tui_structure = "ESTRUCTURA",
     .tui_hex = "HEX",
+    .tui_code = "CÓDIGO",
+    .tui_too_small = "la terminal es demasiado pequeña: hacen falta al menos 78 columnas y 12 filas",
+    .tui_bad_offset = "ese desplazamiento no está en el archivo",
+    .tui_code_needs_origin = "para ver el código declara el origen: lente open <archivo> --origin own",
+    .tui_not_code = "este campo no es código",
     .tui_field = "campo",
     .tui_entropy = "entropía",
     .tui_keys = "q salir  tab panel  flechas mover  enter abrir  g ir a  a anotar  ? ayuda",

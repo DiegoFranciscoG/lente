@@ -73,8 +73,14 @@ pub const Messages = struct {
 
     // Workshop
     needs_terminal: []const u8,
+    invalid_size: []const u8,
     tui_structure: []const u8,
     tui_hex: []const u8,
+    tui_code: []const u8,
+    tui_too_small: []const u8,
+    tui_bad_offset: []const u8,
+    tui_code_needs_origin: []const u8,
+    tui_not_code: []const u8,
     tui_field: []const u8,
     tui_entropy: []const u8,
     tui_keys: []const u8,

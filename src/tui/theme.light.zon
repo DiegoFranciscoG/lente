@@ -1,0 +1,15 @@
+// Light theme: the same roles on a light background.
+.{
+    .name = "light",
+    .background = .{ .rgb = .{ 0xFB, 0xFA, 0xF7 }, .ansi = 15 },
+    .panel = .{ .rgb = .{ 0xF1, 0xEF, 0xEA }, .ansi = 15 },
+    .border = .{ .rgb = .{ 0xD5, 0xD0, 0xC6 }, .ansi = 7 },
+    .text = .{ .rgb = .{ 0x1B, 0x24, 0x30 }, .ansi = 0 },
+    .muted = .{ .rgb = .{ 0x4F, 0x5B, 0x6A }, .ansi = 8 },
+    .dim = .{ .rgb = .{ 0x5F, 0x6B, 0x79 }, .ansi = 8 },
+    .amber = .{ .rgb = .{ 0x8F, 0x54, 0x00 }, .ansi = 3 },
+    .cyan = .{ .rgb = .{ 0x0B, 0x6E, 0x8F }, .ansi = 6 },
+    .green = .{ .rgb = .{ 0x1E, 0x7B, 0x3A }, .ansi = 2 },
+    .violet = .{ .rgb = .{ 0x6B, 0x3F, 0xC4 }, .ansi = 5 },
+    .red = .{ .rgb = .{ 0xB4, 0x23, 0x18 }, .ansi = 1 },
+}

@@ -20,6 +20,10 @@
             .url = "https://www.sqlite.org/2026/sqlite-amalgamation-3540100.zip",
             .hash = "N-V-__8AAETTsABEodUZZFAyfdAm9hEyqBXuLw9pRSO0vFh9",
         },
+        .vaxis = .{
+            .url = "git+https://github.com/rockorager/libvaxis#25b4bd7371cc3c32049e103ab292a525a1ecb7a7",
+            .hash = "vaxis-0.6.0-BWNV_G8gDgCNWI48cFKWal2NROjTRQXumw3ssMDeD6jt",
+        },
     },
     .paths = .{
         "build.zig",
