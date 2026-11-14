@@ -8,4 +8,6 @@
     // Entropy, in bits per byte, above which a block looks compressed or
     // encrypted and is reported as a finding.
     .high_entropy_bits = 7.5,
+    // Findings kept per kind when scanning a file.
+    .max_findings_per_kind = 64,
 }
