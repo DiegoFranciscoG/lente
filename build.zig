@@ -1,5 +1,50 @@
 const std = @import("std");
+const Translator = @import("translate_c").Translator;
 const manifest = @import("build.zig.zon");
+
+/// Capstone sources: the engine plus the two architectures LENTE reads.
+const capstone_sources = [_][]const u8{
+    "cs.c",
+    "Mapping.c",
+    "MCInst.c",
+    "MCInstrDesc.c",
+    "MCRegisterInfo.c",
+    "SStream.c",
+    "utils.c",
+    "arch/X86/X86Disassembler.c",
+    "arch/X86/X86DisassemblerDecoder.c",
+    "arch/X86/X86IntelInstPrinter.c",
+    "arch/X86/X86InstPrinterCommon.c",
+    "arch/X86/X86Mapping.c",
+    "arch/X86/X86Module.c",
+    "arch/AArch64/AArch64BaseInfo.c",
+    "arch/AArch64/AArch64Disassembler.c",
+    "arch/AArch64/AArch64InstPrinter.c",
+    "arch/AArch64/AArch64Mapping.c",
+    "arch/AArch64/AArch64Module.c",
+};
+const capstone_flags = [_][]const u8{
+    "-std=gnu99",
+    "-DCAPSTONE_HAS_X86",
+    "-DCAPSTONE_HAS_ARM64",
+    "-DCAPSTONE_USE_SYS_DYN_MEM",
+    // Intel syntax only: the AT&T printer is left out.
+    "-DCAPSTONE_X86_ATT_DISABLE",
+};
+
+/// SQLite options, from the ones its documentation recommends
+/// (https://www.sqlite.org/compile.html), plus no loadable extensions and
+/// foreign keys on by default.
+const sqlite_flags = [_][]const u8{
+    "-DSQLITE_THREADSAFE=0",
+    "-DSQLITE_DQS=0",
+    "-DSQLITE_DEFAULT_MEMSTATUS=0",
+    "-DSQLITE_LIKE_DOESNT_MATCH_BLOBS",
+    "-DSQLITE_OMIT_DEPRECATED",
+    "-DSQLITE_OMIT_SHARED_CACHE",
+    "-DSQLITE_OMIT_LOAD_EXTENSION",
+    "-DSQLITE_DEFAULT_FOREIGN_KEYS=1",
+};
 
 /// Example maps, embedded in the tool and available to the tests.
 const map_names = [_][]const u8{ "mfmt", "larc", "elf" };
@@ -58,6 +103,77 @@ pub fn build(b: *std.Build) void {
     engine.addOptions("build_options", options);
     addTests(b, test_step, "test-engine", "Run the map engine tests", engine);
 
+    // ---- disasm: Capstone compiled from the pinned sources, read-only -----------
+    const translate_c = b.dependency("translate_c", .{});
+    const capstone_dep = b.dependency("capstone", .{});
+    const capstone_lib = b.addLibrary(.{
+        .name = "capstone",
+        .linkage = .static,
+        .root_module = b.createModule(.{
+            .target = target,
+            .optimize = optimize,
+            .link_libc = true,
+            // Third-party C is not built with our undefined-behaviour traps.
+            .sanitize_c = .off,
+        }),
+    });
+    capstone_lib.root_module.addIncludePath(capstone_dep.path("include"));
+    capstone_lib.root_module.addCSourceFiles(.{
+        .root = capstone_dep.path(""),
+        .files = &capstone_sources,
+        .flags = &capstone_flags,
+    });
+    const capstone_header: Translator = .init(translate_c, .{
+        .c_source_file = b.path("src/disasm/capstone.h"),
+        .target = target,
+        .optimize = optimize,
+    });
+    capstone_header.addIncludePath(capstone_dep.path("include"));
+    const disasm = b.addModule("lente_disasm", .{
+        .root_source_file = b.path("src/disasm/root.zig"),
+        .target = target,
+        .optimize = optimize,
+        .link_libc = true,
+        .imports = &.{
+            .{ .name = "capstone", .module = capstone_header.mod },
+        },
+    });
+    disasm.linkLibrary(capstone_lib);
+    addTests(b, test_step, "test-disasm", "Run the disassembler tests", disasm);
+
+    // ---- db: SQLite compiled from the pinned amalgamation -----------------------
+    const sqlite_dep = b.dependency("sqlite", .{});
+    const sqlite_lib = b.addLibrary(.{
+        .name = "sqlite3",
+        .linkage = .static,
+        .root_module = b.createModule(.{
+            .target = target,
+            .optimize = optimize,
+            .link_libc = true,
+            .sanitize_c = .off,
+        }),
+    });
+    sqlite_lib.root_module.addCSourceFile(.{ .file = sqlite_dep.path("sqlite3.c"), .flags = &sqlite_flags });
+    const sqlite_header: Translator = .init(translate_c, .{
+        .c_source_file = b.path("src/db/sqlite.h"),
+        .target = target,
+        .optimize = optimize,
+    });
+    sqlite_header.addIncludePath(sqlite_dep.path(""));
+    const db = b.addModule("lente_db", .{
+        .root_source_file = b.path("src/db/root.zig"),
+        .target = target,
+        .optimize = optimize,
+        .link_libc = true,
+        .imports = &.{
+            .{ .name = "sqlite", .module = sqlite_header.mod },
+        },
+    });
+    db.linkLibrary(sqlite_lib);
+    db.addAnonymousImport("migration_v1", .{ .root_source_file = b.path("migrations/V1__initial_schema.sql") });
+    db.addAnonymousImport("seed_demo", .{ .root_source_file = b.path("seeds/demo.sql") });
+    addTests(b, test_step, "test-db", "Run the project database tests", db);
+
     // ---- sample targets ------------------------------------------------------
     const sample_paths = b.addOptions();
     const samples_step = b.step("samples", "Build the sample targets into zig-out/samples");
@@ -92,6 +208,8 @@ pub fn build(b: *std.Build) void {
         .imports = &.{
             .{ .name = "lente_core", .module = core },
             .{ .name = "lente_engine", .module = engine },
+            .{ .name = "lente_disasm", .module = disasm },
+            .{ .name = "lente_db", .module = db },
         },
     });
     addMaps(b, exe_module);
@@ -107,6 +225,7 @@ pub fn build(b: *std.Build) void {
         .imports = &.{
             .{ .name = "lente_core", .module = core },
             .{ .name = "lente_engine", .module = engine },
+            .{ .name = "lente_disasm", .module = disasm },
         },
     });
     integration.addOptions("samples", sample_paths);
@@ -119,6 +238,13 @@ pub fn build(b: *std.Build) void {
     elf_check.addArtifactArg(exe);
     for (sample_artifacts) |artifact| elf_check.addArtifactArg(artifact);
     b.step("elf-check", "Compare the ELF map with readelf on the sample targets").dependOn(&elf_check.step);
+
+    // ---- end-to-end checks of the command line --------------------------------------
+    const cli_check = b.addSystemCommand(&.{"sh"});
+    cli_check.addFileArg(b.path("tests/cli/check.sh"));
+    cli_check.addArtifactArg(exe);
+    for (sample_artifacts) |artifact| cli_check.addArtifactArg(artifact);
+    b.step("cli-check", "Run the end-to-end checks of the lente command").dependOn(&cli_check.step);
 }
 
 fn addMaps(b: *std.Build, module: *std.Build.Module) void {
