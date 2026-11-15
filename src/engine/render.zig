@@ -35,7 +35,16 @@ fn content(node: *const Node, bytes: []const u8) []const u8 {
 }
 
 /// The value of a field as shown to a person. Labels are not included.
-pub fn writeValue(out: *Writer, node: *const Node, bytes: []const u8) Writer.Error!void {
+/// The few words of the summaries, so a program can show them in its own
+/// language. Machine formats (JSON, the path view) always use the defaults.
+pub const Words = struct {
+    fields: []const u8 = "fields",
+    items: []const u8 = "items",
+    map: []const u8 = "map",
+    at: []const u8 = "at",
+};
+
+pub fn writeValue(out: *Writer, node: *const Node, bytes: []const u8, words: Words) Writer.Error!void {
     switch (node.kind) {
         .number => switch (node.value) {
             .unsigned => |value| {
@@ -57,10 +66,10 @@ pub fn writeValue(out: *Writer, node: *const Node, bytes: []const u8) Writer.Err
             if (shown.len < raw.len) try out.writeAll(" ...");
         },
         .primitive_array => try out.print("{d} x {s}", .{ node.count, node.prim.?.name() }),
-        .code => try out.print("{s} at 0x{X}", .{ node.detail orelse "", node.address }),
-        .include => try out.print("map {s}, {d} fields", .{ node.detail orelse "", node.child_count }),
-        .structure, .element => try out.print("{d} fields", .{node.child_count}),
-        .array => try out.print("{d} items", .{node.child_count}),
+        .code => try out.print("{s} {s} 0x{X}", .{ node.detail orelse "", words.at, node.address }),
+        .include => try out.print("{s} {s}, {d} {s}", .{ words.map, node.detail orelse "", node.child_count, words.fields }),
+        .structure, .element => try out.print("{d} {s}", .{ node.child_count, words.fields }),
+        .array => try out.print("{d} {s}", .{ node.child_count, words.items }),
     }
 }
 
@@ -69,6 +78,7 @@ pub const TreeOptions = struct {
     max_children: u32 = 32,
     /// Levels shown below the root; deeper ones are summarised.
     max_depth: u16 = 64,
+    words: Words = .{},
 };
 
 const name_column = 34;
@@ -85,7 +95,7 @@ fn writeTreeNode(out: *Writer, node: *const Node, bytes: []const u8, depth: u16,
     try out.writeAll(type_name);
     try out.splatByteAll(' ', if (type_name.len + 1 > type_column) 1 else type_column - type_name.len);
     try out.print("0x{X:0>8} +{d:<8} ", .{ node.offset, node.length });
-    try writeValue(out, node, bytes);
+    try writeValue(out, node, bytes, options.words);
     if (node.label) |label| try out.print("  {s}", .{label});
     try out.writeByte('\n');
 
@@ -134,7 +144,7 @@ fn writePathNode(out: *Writer, node: *const Node, bytes: []const u8, path: *[max
         .signed => |value| try out.print("{d}", .{value}),
         // Scripts get the whole string, never a preview.
         .text => |text| try writeQuotedUpTo(out, text, text.len),
-        .float, .none => try writeValue(out, node, bytes),
+        .float, .none => try writeValue(out, node, bytes, .{}),
     }
     try out.print("\t{s}\n", .{node.label orelse ""});
 }

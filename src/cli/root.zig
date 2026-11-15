@@ -78,6 +78,16 @@ pub const Context = struct {
         if (given > names.len) return ctx.fail(ctx.msg.too_many_arguments, &.{parsed.positionals[names.len]});
     }
 
+    /// The words of the field summaries, in the language of the user.
+    pub fn words(ctx: *const Context) lente.render.Words {
+        return .{
+            .fields = ctx.msg.value_fields,
+            .items = ctx.msg.value_items,
+            .map = ctx.msg.label_map,
+            .at = ctx.msg.value_at,
+        };
+    }
+
     pub fn number(ctx: *Context, text: []const u8) CommandError!u64 {
         return args.parseNumber(text) orelse ctx.fail(ctx.msg.invalid_number, &.{text});
     }

@@ -73,6 +73,9 @@
     .value_none = "none",
     .value_bytes = "bytes",
     .value_bits_per_byte = "bits per byte",
+    .value_fields = "fields",
+    .value_items = "items",
+    .value_at = "at",
     .not_analysed = "not analysed",
 
     .no_map_for_file = "there is no map for this type of file. Choose one with --map.\n",

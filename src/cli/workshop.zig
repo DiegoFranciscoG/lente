@@ -78,6 +78,7 @@ fn texts(ctx: *Context) tui.view.Texts {
         .too_small = msg.tui_too_small,
         .bytes = msg.value_bytes,
         .map = msg.label_map,
+        .words = ctx.words(),
     };
 }
 

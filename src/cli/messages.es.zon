@@ -73,6 +73,9 @@
     .value_none = "ninguna",
     .value_bytes = "bytes",
     .value_bits_per_byte = "bits por byte",
+    .value_fields = "campos",
+    .value_items = "elementos",
+    .value_at = "en",
     .not_analysed = "no se analiza",
 
     .no_map_for_file = "no hay un mapa para este tipo de archivo. Indica uno con --map.\n",

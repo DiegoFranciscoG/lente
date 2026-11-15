@@ -34,6 +34,8 @@ pub const Texts = struct {
     too_small: []const u8,
     bytes: []const u8,
     map: []const u8,
+    /// Words of the field summaries ("3 fields", "2 items").
+    words: lente.render.Words = .{},
 };
 
 /// Characters used to draw. The ASCII set is for terminals without UTF-8.
@@ -138,9 +140,9 @@ fn format(buffer: []u8, comptime template: []const u8, args: anytype) []const u8
     return out.buffered();
 }
 
-fn valueText(buffer: []u8, node: *const Node, bytes: []const u8) []const u8 {
+fn valueText(buffer: []u8, node: *const Node, bytes: []const u8, words: lente.render.Words) []const u8 {
     var out: Writer = .fixed(buffer);
-    lente.render.writeValue(&out, node, bytes) catch {};
+    lente.render.writeValue(&out, node, bytes, words) catch {};
     return out.buffered();
 }
 
@@ -233,7 +235,7 @@ fn drawTree(frame: *Frame, model: *const Model, info: Info, view: Layout) void {
         col += frame.write(col, row, node.name, name_style, edge -| col);
 
         var buffer: [96]u8 = undefined;
-        const value = valueText(&buffer, node, model.bytes);
+        const value = valueText(&buffer, node, model.bytes, info.texts.words);
         if (value.len > 0 and col + 2 < edge) {
             col += 2;
             col += frame.write(col, row, value, .{ .role = if (node.kind.isContainer()) .dim else .muted }, edge -| col);
@@ -335,7 +337,7 @@ fn drawField(frame: *Frame, model: *const Model, info: Info) void {
     col += frame.write(col, row, path.buffered(), .{ .role = .accent, .bold = true }, frame.width / 2);
 
     var value_buffer: [96]u8 = undefined;
-    const value = valueText(&value_buffer, node, model.bytes);
+    const value = valueText(&value_buffer, node, model.bytes, info.texts.words);
     if (value.len > 0) {
         col += frame.write(col, row, " = ", .{ .role = .muted }, frame.width -| col);
         col += frame.write(col, row, value, .{}, frame.width -| col);

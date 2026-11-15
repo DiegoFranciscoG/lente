@@ -41,6 +41,9 @@ pub const Messages = struct {
     value_none: []const u8,
     value_bytes: []const u8,
     value_bits_per_byte: []const u8,
+    value_fields: []const u8,
+    value_items: []const u8,
+    value_at: []const u8,
     not_analysed: []const u8,
 
     // Maps

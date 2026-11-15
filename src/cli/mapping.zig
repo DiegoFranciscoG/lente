@@ -178,7 +178,7 @@ pub fn map(ctx: *Context, argv: []const []const u8) CommandError!void {
     const result = try loaded.engine.parse(ctx.arena, map_name, target.bytes);
 
     switch (format) {
-        .tree => try lente.render.writeTree(ctx.out, result.root, target.bytes, .{}),
+        .tree => try lente.render.writeTree(ctx.out, result.root, target.bytes, .{ .words = ctx.words() }),
         .paths => try lente.render.writePaths(ctx.out, result.root, target.bytes),
         .json => try lente.json.write(ctx.out, result, target.bytes, .{}),
         .@"json-pretty" => try lente.json.write(ctx.out, result, target.bytes, .{ .pretty = true }),
