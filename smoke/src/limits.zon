@@ -1,6 +1,0 @@
-.{
-    // Lua VM instructions a single chunk may execute before it is aborted.
-    .instruction_budget = 1_000_000,
-    // Largest Lua source file the host will read.
-    .max_script_bytes = 65_536,
-}
