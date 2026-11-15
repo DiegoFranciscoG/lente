@@ -6,14 +6,18 @@
 # usage: check.sh <lente> <sample-binary>... [<lab-folder>]
 set -u
 
-lente=$1
+# The build may pass paths relative to the build root, and the checks run in
+# a folder of their own: every path is made absolute first.
+absolute() { (cd "$(dirname "$1")" && printf '%s/%s\n' "$(pwd)" "$(basename "$1")"); }
+
+lente=$(absolute "$1")
 shift
 x86= ; arm64= ; object= ; lab=
 for file in "$@"; do
   case "$(basename "$file")" in
-    sample-x86_64) x86=$file ;;
-    sample-aarch64) arm64=$file ;;
-    sample-object*) object=$file ;;
+    sample-x86_64) x86=$(absolute "$file") ;;
+    sample-aarch64) arm64=$(absolute "$file") ;;
+    sample-object*) object=$(absolute "$file") ;;
     lab) lab=$(cd "$file" && pwd) ;;
   esac
 done
@@ -272,19 +276,36 @@ run "workshop on an encrypted file" 3 "$lente" open secret.enc --render 100x20
 run "workshop without a map" 0 "$lente" open notes.txt --render 100x16
 has out "no map: hex view only" "bytes are shown without a map"
 
-# The real thing, on a pseudo-terminal: it starts, draws, and leaves on q.
+# The real thing, on a pseudo-terminal: it starts, draws, and leaves on q,
+# with the colour mode the environment asks for.
 if command -v script >/dev/null 2>&1; then
-  (
-    timeout 3 tail -f /dev/null
-    printf 'j'
-    timeout 1 tail -f /dev/null
-    printf 'q'
-  ) | timeout 30 script -qec "stty rows 30 cols 120; LANG=C.UTF-8 TERM=xterm-256color $lente open target" /dev/null >tty.out 2>&1
-  status=$?
-  if [ "$status" -eq 0 ]; then ok; else bad "the workshop did not leave cleanly on a terminal (exit code $status)"; fi
-  sed 's/\x1b\[[0-9;?]*[a-zA-Z]//g' tty.out | tr -d '\r' >tty.txt
+  # run_tty <name> <environment>
+  run_tty() {
+    (
+      timeout 3 tail -f /dev/null
+      printf 'j'
+      timeout 1 tail -f /dev/null
+      printf 'q'
+    ) | timeout 30 script -qec "stty rows 30 cols 120; env $2 LANG=C.UTF-8 TERM=xterm-256color $lente open target" /dev/null >"tty-$1.out" 2>&1
+    status=$?
+    if [ "$status" -eq 0 ]; then ok; else bad "the workshop did not leave cleanly on a terminal ($1, exit code $status)"; fi
+  }
+  # count <pattern> <file>: colour sequences of one kind in a recording.
+  count() { grep -aoE "$1" "$2" | wc -l; }
+  sixteen='\[(3[0-7]|9[0-7])m'
+  truecolor='\[38[;:]2[;:]'
+
+  run_tty ansi16 "NO_COLOR="
+  sed 's/\x1b\[[0-9;?]*[a-zA-Z]//g' tty-ansi16.out | tr -d '\r' >tty.txt
   has tty.txt "LENTE" "title drawn on the terminal"
-  has tty.out "1049l" "the screen is restored on the way out"
+  has tty-ansi16.out "1049l" "the screen is restored on the way out"
+  if [ "$(count "$sixteen" tty-ansi16.out)" -gt 0 ]; then ok; else bad "no 16-colour sequences without true colour"; fi
+
+  run_tty truecolor "COLORTERM=truecolor"
+  if [ "$(count "$truecolor" tty-truecolor.out)" -gt 0 ]; then ok; else bad "no true-colour sequences with COLORTERM=truecolor"; fi
+
+  run_tty nocolor "NO_COLOR=1"
+  if [ "$(count "$sixteen|$truecolor" tty-nocolor.out)" -eq 0 ]; then ok; else bad "colour sequences with NO_COLOR set"; fi
 else
   echo "note: script is not installed; the terminal run was skipped" >&2
 fi
