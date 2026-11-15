@@ -1,8 +1,12 @@
 .git/
+.github/
 .zig-cache/
 zig-out/
 zig-pkg/
-smoke/
+docs/
+assets/
 *.db
 *.db-wal
 *.db-shm
+.env
+.env.*

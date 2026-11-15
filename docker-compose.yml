@@ -1,0 +1,35 @@
+# docker compose up --build       builds LENTE and runs a tour over the sample files
+# docker compose run --rm lente open /opt/lente/samples/sample-x86_64
+#                                  the interactive workshop on a sample
+# docker compose --profile checks run --rm coverage
+#                                  line coverage with kcov
+#
+# Every check of the project runs while building: docker build --target test .
+
+services:
+  lente:
+    build:
+      context: .
+      target: runtime
+    image: lente:local
+    entrypoint: ["lente-demo"]
+    stdin_open: true
+    tty: true
+    environment:
+      LENTE_LANG: ${LENTE_LANG:-es}
+      LENTE_THEME: ${LENTE_THEME:-dark}
+      NO_COLOR: ${NO_COLOR:-}
+    # The current folder, read-only: LENTE never needs to write what it reads.
+    volumes:
+      - ./:/work:ro
+
+  coverage:
+    profiles: ["checks"]
+    build:
+      context: .
+      target: coverage
+    image: lente-coverage:local
+    # kcov follows the tests with ptrace, which the default seccomp profile
+    # blocks. Only this throwaway container runs without it.
+    security_opt:
+      - seccomp:unconfined
