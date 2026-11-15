@@ -47,9 +47,11 @@ trap 'rm -rf "$work"' EXIT
 raw="$work/raw"
 filters="--include-path=$src --exclude-pattern=/tests.zig,/terminal.zig,/capi.zig"
 
-# Unit and integration tests, each binary on its own.
+# Unit and integration tests, each binary on its own. They run from the build
+# root, as zig build test runs them: the paths of the sample targets they
+# read may be relative to it.
 for binary in $tests; do
-  (cd "$work" && kcov $filters "$raw" "$binary" >"$work/test.log" 2>&1) || {
+  kcov $filters "$raw" "$binary" >"$work/test.log" 2>&1 || {
     echo "FAIL $(basename "$binary") did not pass under kcov" >&2
     tail -20 "$work/test.log" >&2
     exit 1
