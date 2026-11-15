@@ -37,7 +37,7 @@ Referencia de la API: [mapas.md](mapas.md).
 | Extremo a extremo | El binario `lente` como lo usa una persona: códigos de salida, mensajes, proyecto, taller en una pseudo-terminal y el laboratorio resuelto con la propia herramienta | [`tests/cli/check.sh`](../tests/cli/check.sh) | 234 comprobaciones |
 | Contra referencia | El mapa ELF frente a `readelf`; el desensamblado frente a `objdump` | `elf-check`, `cli-check` | 775 valores en 7 binarios |
 | Biblioteca | El motor embebido en C y en Zig, sin el resto | `lib-check` | 2 programas |
-| Fuzzing | Los analizadores con entradas arbitrarias | `zig build test --fuzz` | 4 pruebas de fuzzing |
+| Fuzzing | Los analizadores con entradas arbitrarias | `zig build test --fuzz` | 3 pruebas de fuzzing |
 | Rendimiento | T-12 | `zig build perf` | 2 archivos de 50 MB |
 | Cobertura | Líneas ejecutadas por todo lo anterior | `zig build coverage` | umbrales 80 % y 70 % |
 
@@ -61,7 +61,7 @@ El script reduce lo que dice el mapa y lo que dice `readelf` a las mismas línea
 
 ### Fuzzing (T-03)
 
-Se usa el fuzzer integrado de Zig. Las cuatro pruebas de fuzzing reciben bytes arbitrarios: cadenas, búsqueda en ELF, un mapa con saltos e inclusiones recursivas y el mapa ELF sobre un objeto con bytes dañados. Cada una comprueba que el resultado se queda dentro de los datos y que no hay fugas. El fuzzer necesita el backend LLVM, por eso corre con `-Doptimize=ReleaseSafe`.
+Se usa el fuzzer integrado de Zig. Las tres pruebas de fuzzing reciben bytes arbitrarios: la extracción de cadenas, un mapa con saltos e inclusiones recursivas y el mapa ELF sobre un objeto con bytes dañados. Cada una comprueba que el resultado se queda dentro de los datos y que no hay fugas. El fuzzer necesita el backend LLVM, por eso corre con `-Doptimize=ReleaseSafe`.
 
 ### Cobertura
 

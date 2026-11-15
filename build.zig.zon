@@ -34,6 +34,9 @@
         "samples",
         "tests",
         "migrations",
+        "seeds",
+        "lab",
         "LICENSE",
+        "THIRD-PARTY-NOTICES.md",
     },
 }
