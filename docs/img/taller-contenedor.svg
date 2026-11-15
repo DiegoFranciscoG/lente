@@ -1,0 +1,201 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1122 518" role="img" aria-label="album.larc">
+  <rect width="100%" height="100%" rx="10" fill="#FBFAF7"/>
+  <g font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" xml:space="preserve">
+    <rect x="12" y="12" width="1098" height="19" fill="#F1EFEA"/>
+    <text y="26" fill="#8F5400" font-weight="bold" x="21 30 39 48 57 66 75 84 93">◎ LENTE  </text>
+    <text y="26" fill="#1B2430" font-weight="bold" x="102 111 120 129 138 147 156 165 174 183">album.larc</text>
+    <text y="26" fill="#4F5B6A" x="201 210 219 228 237 246 255 264 273 282 291 300 309 318 327 336 345 354 363 372 381 390 399 408 417 426 435 444 453 462 471 480 489 498 507 516 525 534 543 552 561 570 579 588 597 606 615 624 633 642 651 660 669 678 687 696 705 714 723 732 741 750 759 768 777 786 795 804 813 822 831 840 849 858 867 876 885 894 903 912 921 930 939 948 957 966 975 984 993 1002 1011 1020 1029 1038 1047 1056 1065 1074 1083 1092 1101">· larc · 65 bytes                                                                         mapa: larc </text>
+    <text y="45" fill="#8F5400" font-weight="bold" x="21 30 39 48 57 66 75 84 93 102 111 120">[ESTRUCTURA]</text>
+    <text y="45" fill="#D5D0C6" x="381">│</text>
+    <text y="45" fill="#4F5B6A" x="399 408 417">HEX</text>
+    <text y="64" fill="#4F5B6A" x="21">▾</text>
+    <text y="64" fill="#1B2430" x="39 48 57 66 75 84">larc  </text>
+    <text y="64" fill="#5F6B79" x="93 102 111 120 129 138 147 156">5 campos</text>
+    <text y="64" fill="#D5D0C6" x="381">│</text>
+    <text y="64" fill="#0B6E8F" x="399 408 417 426 435 444 453 462">00000000</text>
+    <text y="64" fill="#1E7B3A" x="498 507">4C</text>
+    <text y="64" fill="#1E7B3A" x="525 534">41</text>
+    <text y="64" fill="#1E7B3A" x="552 561">52</text>
+    <text y="64" fill="#1E7B3A" x="579 588">43</text>
+    <text y="64" fill="#1B2430" x="606 615 624">01 </text>
+    <text y="64" fill="#5F6B79" x="633 642">00</text>
+    <text y="64" fill="#1B2430" x="660 669 678">02 </text>
+    <text y="64" fill="#5F6B79" x="687 696">00</text>
+    <text y="64" fill="#1B2430" x="723 732 741">06 </text>
+    <text y="64" fill="#1E7B3A" x="750 759">72</text>
+    <text y="64" fill="#1E7B3A" x="777 786">65</text>
+    <text y="64" fill="#1E7B3A" x="804 813">61</text>
+    <text y="64" fill="#1E7B3A" x="831 840">64</text>
+    <text y="64" fill="#1E7B3A" x="858 867">6D</text>
+    <text y="64" fill="#1E7B3A" x="885 894">65</text>
+    <text y="64" fill="#5F6B79" x="912 921">00</text>
+    <text y="64" fill="#D5D0C6" x="939">|</text>
+    <text y="64" fill="#1E7B3A" x="948 957 966 975">LARC</text>
+    <text y="64" fill="#1B2430" x="984">.</text>
+    <text y="64" fill="#5F6B79" x="993">.</text>
+    <text y="64" fill="#1B2430" x="1002">.</text>
+    <text y="64" fill="#5F6B79" x="1011">.</text>
+    <text y="64" fill="#1B2430" x="1020">.</text>
+    <text y="64" fill="#1E7B3A" x="1029 1038 1047 1056 1065 1074">readme</text>
+    <text y="64" fill="#5F6B79" x="1083">.</text>
+    <text y="64" fill="#D5D0C6" x="1092">|</text>
+    <text y="83" fill="#1B2430" x="57 66 75 84 93 102 111">magic  </text>
+    <text y="83" fill="#4F5B6A" x="120 129 138 147 156 165">"LARC"</text>
+    <text y="83" fill="#D5D0C6" x="381">│</text>
+    <text y="83" fill="#0B6E8F" x="399 408 417 426 435 444 453 462">00000010</text>
+    <text y="83" fill="#1E7B3A" x="498 507">27</text>
+    <text y="83" fill="#5F6B79" x="525 534">00</text>
+    <text y="83" fill="#5F6B79" x="552 561">00</text>
+    <text y="83" fill="#5F6B79" x="579 588">00</text>
+    <text y="83" fill="#1B2430" x="606 615 624">05 </text>
+    <text y="83" fill="#5F6B79" x="633 642">00</text>
+    <text y="83" fill="#5F6B79" x="660 669">00</text>
+    <text y="83" fill="#5F6B79" x="687 696">00</text>
+    <text y="83" fill="#1B2430" x="723 732 741">05 </text>
+    <text y="83" fill="#1E7B3A" x="750 759">74</text>
+    <text y="83" fill="#1E7B3A" x="777 786">69</text>
+    <text y="83" fill="#1E7B3A" x="804 813">6C</text>
+    <text y="83" fill="#1E7B3A" x="831 840">65</text>
+    <text y="83" fill="#1E7B3A" x="858 867">73</text>
+    <text y="83" fill="#1B2430" x="885 894 903">01 </text>
+    <text y="83" fill="#1E7B3A" x="912 921">2C</text>
+    <text y="83" fill="#D5D0C6" x="939">|</text>
+    <text y="83" fill="#1E7B3A" x="948">'</text>
+    <text y="83" fill="#5F6B79" x="957 966 975">...</text>
+    <text y="83" fill="#1B2430" x="984">.</text>
+    <text y="83" fill="#5F6B79" x="993 1002 1011">...</text>
+    <text y="83" fill="#1B2430" x="1020">.</text>
+    <text y="83" fill="#1E7B3A" x="1029 1038 1047 1056 1065">tiles</text>
+    <text y="83" fill="#1B2430" x="1074">.</text>
+    <text y="83" fill="#1E7B3A" x="1083">,</text>
+    <text y="83" fill="#D5D0C6" x="1092">|</text>
+    <text y="102" fill="#1B2430" x="57 66 75 84 93 102 111 120 129">version  </text>
+    <text y="102" fill="#4F5B6A" x="138">1</text>
+    <text y="102" fill="#D5D0C6" x="381">│</text>
+    <text y="102" fill="#0B6E8F" x="399 408 417 426 435 444 453 462">00000020</text>
+    <text y="102" fill="#5F6B79" x="498 507">00</text>
+    <text y="102" fill="#5F6B79" x="525 534">00</text>
+    <text y="102" fill="#5F6B79" x="552 561">00</text>
+    <text y="102" fill="#1B2430" x="579 588 597">15 </text>
+    <text y="102" fill="#5F6B79" x="606 615">00</text>
+    <text y="102" fill="#5F6B79" x="633 642">00</text>
+    <text y="102" fill="#5F6B79" x="660 669">00</text>
+    <text y="102" fill="#1E7B3A" x="687 696">68</text>
+    <text y="102" fill="#1E7B3A" x="723 732">65</text>
+    <text y="102" fill="#1E7B3A" x="750 759">6C</text>
+    <text y="102" fill="#1E7B3A" x="777 786">6C</text>
+    <text y="102" fill="#1E7B3A" x="804 813">6F</text>
+    <text y="102" fill="#1E7B3A" x="831 840">4D</text>
+    <text y="102" fill="#1E7B3A" x="858 867">46</text>
+    <text y="102" fill="#1E7B3A" x="885 894">4D</text>
+    <text y="102" fill="#1E7B3A" x="912 921">54</text>
+    <text y="102" fill="#D5D0C6" x="939">|</text>
+    <text y="102" fill="#5F6B79" x="948 957 966">...</text>
+    <text y="102" fill="#1B2430" x="975">.</text>
+    <text y="102" fill="#5F6B79" x="984 993 1002">...</text>
+    <text y="102" fill="#1E7B3A" x="1011 1020 1029 1038 1047 1056 1065 1074 1083">helloMFMT</text>
+    <text y="102" fill="#D5D0C6" x="1092">|</text>
+    <text y="121" fill="#1B2430" x="57 66 75 84 93 102 111">flags  </text>
+    <text y="121" fill="#4F5B6A" x="120">0</text>
+    <text y="121" fill="#D5D0C6" x="381">│</text>
+    <text y="121" fill="#0B6E8F" x="399 408 417 426 435 444 453 462">00000030</text>
+    <text y="121" fill="#1B2430" x="498 507 516">02 </text>
+    <text y="121" fill="#5F6B79" x="525 534">00</text>
+    <text y="121" fill="#8F5400" font-weight="bold" x="543 552 561">[03</text>
+    <text y="121" fill="#8F5400" font-weight="bold" x="579 588">00</text>
+    <text y="121" fill="#8F5400" font-weight="bold" x="606 615">00</text>
+    <text y="121" fill="#8F5400" font-weight="bold" x="633 642 651">00]</text>
+    <text y="121" fill="#1B2430" x="660 669 678">02 </text>
+    <text y="121" fill="#5F6B79" x="687 696">00</text>
+    <text y="121" fill="#5F6B79" x="723 732">00</text>
+    <text y="121" fill="#5F6B79" x="750 759">00</text>
+    <text y="121" fill="#1B2430" x="777 786 795">01 </text>
+    <text y="121" fill="#1E7B3A" x="804 813">61</text>
+    <text y="121" fill="#1E7B3A" x="831 840">62</text>
+    <text y="121" fill="#1E7B3A" x="858 867">63</text>
+    <text y="121" fill="#1E7B3A" x="885 894">64</text>
+    <text y="121" fill="#1E7B3A" x="912 921">65</text>
+    <text y="121" fill="#D5D0C6" x="939">|</text>
+    <text y="121" fill="#1B2430" x="948">.</text>
+    <text y="121" fill="#5F6B79" x="957">.</text>
+    <text y="121" fill="#8F5400" font-weight="bold" x="966 975 984 993">....</text>
+    <text y="121" fill="#1B2430" x="1002">.</text>
+    <text y="121" fill="#5F6B79" x="1011 1020 1029">...</text>
+    <text y="121" fill="#1B2430" x="1038">.</text>
+    <text y="121" fill="#1E7B3A" x="1047 1056 1065 1074 1083">abcde</text>
+    <text y="121" fill="#D5D0C6" x="1092">|</text>
+    <text y="140" fill="#1B2430" x="57 66 75 84 93 102 111 120 129 138 147 156 165">entry_count  </text>
+    <text y="140" fill="#4F5B6A" x="174">2</text>
+    <text y="140" fill="#D5D0C6" x="381">│</text>
+    <text y="140" fill="#0B6E8F" x="399 408 417 426 435 444 453 462">00000040</text>
+    <text y="140" fill="#1E7B3A" x="498 507">66</text>
+    <text y="140" fill="#D5D0C6" x="939">|</text>
+    <text y="140" fill="#1E7B3A" x="948">f</text>
+    <text y="140" fill="#D5D0C6" x="1092">|</text>
+    <text y="159" fill="#4F5B6A" x="39">▾</text>
+    <text y="159" fill="#1B2430" x="57 66 75 84 93 102 111 120 129">entries  </text>
+    <text y="159" fill="#5F6B79" x="138 147 156 165 174 183 192 201 210 219 228">2 elementos</text>
+    <text y="159" fill="#D5D0C6" x="381">│</text>
+    <text y="178" fill="#4F5B6A" x="57">▸</text>
+    <text y="178" fill="#1B2430" x="75 84 93 102 111">[0]  </text>
+    <text y="178" fill="#5F6B79" x="120 129 138 147 156 165 174 183">6 campos</text>
+    <text y="178" fill="#D5D0C6" x="381">│</text>
+    <text y="197" fill="#4F5B6A" x="57">▾</text>
+    <text y="197" fill="#1B2430" x="75 84 93 102 111">[1]  </text>
+    <text y="197" fill="#5F6B79" x="120 129 138 147 156 165 174 183">6 campos</text>
+    <text y="197" fill="#D5D0C6" x="381">│</text>
+    <text y="216" fill="#1B2430" x="93 102 111 120 129 138 147 156 165 174 183 192 201">name_length  </text>
+    <text y="216" fill="#4F5B6A" x="210">5</text>
+    <text y="216" fill="#D5D0C6" x="381">│</text>
+    <text y="235" fill="#1B2430" x="93 102 111 120 129 138">name  </text>
+    <text y="235" fill="#4F5B6A" x="147 156 165 174 183 192 201">"tiles"</text>
+    <text y="235" fill="#D5D0C6" x="381">│</text>
+    <text y="254" fill="#1B2430" x="93 102 111 120 129 138">kind  </text>
+    <text y="254" fill="#4F5B6A" x="147">1</text>
+    <text y="254" fill="#0B6E8F" x="174 183 192 201">MFMT</text>
+    <text y="254" fill="#D5D0C6" x="381">│</text>
+    <text y="273" fill="#1B2430" x="93 102 111 120 129 138 147 156">offset  </text>
+    <text y="273" fill="#4F5B6A" x="165 174 183 192 201 210 219 228 237">44 (0x2C)</text>
+    <text y="273" fill="#D5D0C6" x="381">│</text>
+    <text y="292" fill="#1B2430" x="93 102 111 120 129 138">size  </text>
+    <text y="292" fill="#4F5B6A" x="147 156 165 174 183 192 201 210 219">21 (0x15)</text>
+    <text y="292" fill="#D5D0C6" x="381">│</text>
+    <text y="311" fill="#4F5B6A" x="75">▾</text>
+    <text y="311" fill="#1B2430" x="93 102 111 120 129 138 147">image  </text>
+    <text y="311" fill="#5F6B79" x="156 165 174 183 192 201 210 219 228 237 246 255 264 273 282 291 300 309 318">mapa mfmt, 6 campos</text>
+    <text y="311" fill="#D5D0C6" x="381">│</text>
+    <text y="330" fill="#1B2430" x="111 120 129 138 147 156 165">magic  </text>
+    <text y="330" fill="#4F5B6A" x="174 183 192 201 210 219">"MFMT"</text>
+    <text y="330" fill="#D5D0C6" x="381">│</text>
+    <text y="349" fill="#1B2430" x="111 120 129 138 147 156 165 174 183">version  </text>
+    <text y="349" fill="#4F5B6A" x="192">2</text>
+    <text y="349" fill="#D5D0C6" x="381">│</text>
+    <text y="368" fill="#8F5400" font-weight="bold" x="12">»</text>
+    <text y="368" fill="#8F5400" font-weight="bold" x="111 120 129 138 147">width</text>
+    <text y="368" fill="#4F5B6A" x="174">3</text>
+    <text y="368" fill="#D5D0C6" x="381">│</text>
+    <text y="387" fill="#1B2430" x="111 120 129 138 147 156 165 174">height  </text>
+    <text y="387" fill="#4F5B6A" x="183">2</text>
+    <text y="387" fill="#D5D0C6" x="381">│</text>
+    <text y="406" fill="#1B2430" x="111 120 129 138 147 156 165 174 183 192">channels  </text>
+    <text y="406" fill="#4F5B6A" x="201">1</text>
+    <text y="406" fill="#D5D0C6" x="381">│</text>
+    <text y="425" fill="#1B2430" x="111 120 129 138 147 156 165 174">pixels  </text>
+    <text y="425" fill="#4F5B6A" x="183 192 201 210 219 228">6 x u8</text>
+    <text y="425" fill="#D5D0C6" x="381">│</text>
+    <text y="444" fill="#D5D0C6" x="12 21 30 39 48 57 66 75 84 93 102 111 120 129 138 147 156 165 174 183 192 201 210 219 228 237 246 255 264 273 282 291 300 309 318 327 336 345 354 363 372 381 390 399 408 417 426 435 444 453 462 471 480 489 498 507 516 525 534 543 552 561 570 579 588 597 606 615 624 633 642 651 660 669 678 687 696 705 714 723 732 741 750 759 768 777 786 795 804 813 822 831 840 849 858 867 876 885 894 903 912 921 930 939 948 957 966 975 984 993 1002 1011 1020 1029 1038 1047 1056 1065 1074 1083 1092 1101">─────────────────────────────────────────┴────────────────────────────────────────────────────────────────────────────────</text>
+    <text y="463" fill="#4F5B6A" x="21 30 39 48 57">campo</text>
+    <text y="463" fill="#8F5400" font-weight="bold" x="84 93 102 111 120 129 138 147 156 165 174 183 192 201 210 219 228 237 246 255 264 273 282 291 300 309 318">larc.entries[1].image.width</text>
+    <text y="463" fill="#4F5B6A" x="336 345">= </text>
+    <text y="463" fill="#1B2430" x="354">3</text>
+    <text y="463" fill="#4F5B6A" x="372 381 390 399 408 417 426 435 444 453 462 471 480 489 498 507 516 525 534">· u32le · 0x32–0x35</text>
+    <rect x="696" y="468" width="9" height="19" fill="#5F6B79"/>
+    <text y="482" fill="#4F5B6A" x="21 30 39 48 57 66 75 84">entropía</text>
+    <text y="482" fill="#5F6B79" x="111 120 129 138 147 156 165 174 183 192 201 210 219 228 237 246 255 264 273 282 291 300 309 318 327 336 345 354 363 372 381 390 399 408 417 426 435 444 453 462 471 480 489 498 507 516 525 534 543 552 561 570 579 588 597 606 615 624 633 642 651 660 669 678 687">▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁</text>
+    <text y="482" fill="#FBFAF7" x="696">▁</text>
+    <text y="482" fill="#5F6B79" x="705 714 723 732 741 750 759 768 777 786 795 804 813 822 831 840 849 858 867">▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁</text>
+    <text y="482" fill="#4F5B6A" x="894 903 912 921 930 939 948 957">3.99 / 8</text>
+    <rect x="12" y="487" width="1098" height="19" fill="#F1EFEA"/>
+    <text y="501" fill="#4F5B6A" x="21 30 39 48 57 66 75 84 93 102 111 120 129 138 147 156 165 174 183 192 201 210 219 228 237 246 255 264 273 282 291 300 309 318 327 336 345 354 363 372 381 390 399 408 417 426 435 444 453 462 471 480 489 498 507 516 525 534 543 552 561 570 579 588 597 606 615 624 633 642 651 660 669 678 687 696 705 714 723 732 741 750 759 768 777 786 795 804 813 822 831 840 849 858 867 876 885 894 903 912 921 930 939 948 957 966 975 984 993 1002 1011 1020 1029 1038 1047 1056 1065 1074 1083 1092 1101">q salir  tab panel  flechas mover  enter abrir  g ir a  a anotar  ? ayuda                                                </text>
+  </g>
+</svg>

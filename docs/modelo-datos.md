@@ -91,7 +91,14 @@ erDiagram
         TEXT code PK
         TEXT description
     }
+    LAB_RESULT {
+        TEXT challenge_id PK
+        INTEGER points
+        TEXT solved_at
+    }
 ```
+
+`LAB_RESULT` no se relaciona con las demás: guarda los retos del laboratorio de práctica resueltos en el proyecto.
 
 ## 3. Entidades
 
@@ -149,6 +156,16 @@ erDiagram
 | `error_message` | TEXT | Obligatorio si `status` no es `ok`; prohibido si lo es | |
 | `ran_at` | TEXT | NOT NULL, UTC | |
 
+### `lab_result` — reto del laboratorio resuelto (migración V2)
+
+| Campo | Tipo | Restricciones | Notas |
+|-------|------|---------------|-------|
+| `challenge_id` | TEXT | PK; de 1 a 64 caracteres `a-z`, `0-9`, `-`, `_` | Nombre del archivo `.zon` del reto, sin extensión |
+| `points` | INTEGER | NOT NULL, de 1 a 1000 | Puntos del reto cuando se resolvió |
+| `solved_at` | TEXT | NOT NULL, UTC | |
+
+Cuenta la primera respuesta correcta: responder otra vez no cambia la puntuación (`ON CONFLICT DO NOTHING`). La respuesta no se guarda nunca; el reto solo contiene su SHA-256.
+
 ## 4. Catálogos
 
 Son tablas, no listas escritas en el código: añadir un valor es insertar una fila en una migración.
@@ -179,9 +196,12 @@ Los catálogos que dependen de un estándar externo (por ejemplo los valores de 
 
 ## 6. Migraciones y datos de ejemplo
 
-- [`migrations/V1__initial_schema.sql`](../migrations/V1__initial_schema.sql): esquema completo de la versión 1. Termina con `PRAGMA user_version = 1`.
-- [`seeds/demo.sql`](../seeds/demo.sql): datos ficticios (tres objetivos sintéticos, hashes inventados, alias `analyst-01`).
+- [`migrations/V1__initial_schema.sql`](../migrations/V1__initial_schema.sql): esquema de la versión 1. Termina con `PRAGMA user_version = 1`.
+- [`migrations/V2__lab.sql`](../migrations/V2__lab.sql): tabla `lab_result` del laboratorio de práctica. Termina con `PRAGMA user_version = 2`.
+- [`seeds/demo.sql`](../seeds/demo.sql): datos ficticios (tres objetivos sintéticos, hashes inventados, alias `analyst-01`). Los carga `lente init --demo`.
 
-**Cómo se versiona.** No hay Flyway ni Alembic para Zig, así que el esquema usa lo que SQLite ya trae: el entero `user_version` de la cabecera de la base. El ejecutor de migraciones (fase F7) aplica en orden y dentro de una transacción los archivos `V<n>__*.sql` cuyo número sea mayor que `user_version`. La convención de nombres es la de Flyway.
+**Cómo se versiona.** No hay Flyway ni Alembic para Zig, así que el esquema usa lo que SQLite ya trae: el entero `user_version` de la cabecera de la base. El ejecutor de [`src/db/root.zig`](../src/db/root.zig) aplica en orden, cada uno dentro de una transacción, los archivos `V<n>__*.sql` cuyo número sea mayor que `user_version`. Un archivo de una versión más nueva de LENTE se rechaza (`SchemaTooNew`) en lugar de tocarse. La convención de nombres es la de Flyway.
 
-**Validación hecha en esta fase.** La migración y los datos de ejemplo se aplicaron a una base en memoria con SQLite 3.50.4. `foreign_key_check` e `integrity_check` salen limpios y 21 operaciones inválidas se rechazan como se espera: origen desconocido o ausente, hash mal formado o duplicado, fecha imposible, texto en una columna entera, cambio de hash o de tamaño de un objetivo, rangos fuera del archivo, ejecución de un mapa sobre un objetivo cifrado y ejecuciones con estado incoherente. Esas comprobaciones se convertirán en pruebas automáticas cuando exista el ejecutor de migraciones.
+**Conexión.** Cada conexión ejecuta `PRAGMA foreign_keys = ON` y comprueba que quedó activo; SQLite además se compila con `SQLITE_DEFAULT_FOREIGN_KEYS=1`. Todas las consultas son sentencias preparadas con parámetros.
+
+**Pruebas.** [`src/db/tests.zig`](../src/db/tests.zig) recorre el esquema a través de la misma API que usa la herramienta (12 pruebas): catálogos, identidad por hash, orígenes y estados válidos, rangos dentro del archivo, reemplazo de hallazgos todo o nada, coherencia de las ejecuciones, el rechazo de análisis sobre objetivos protegidos (T-09), los datos de ejemplo, la actualización de una base de la versión 1 a la actual y el rechazo de una base más nueva. Las comprobaciones manuales de la fase 1 (21 operaciones inválidas) quedan cubiertas por ellas.

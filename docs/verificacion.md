@@ -4,6 +4,8 @@
 - **Entorno:** Windows 11 con Docker Desktop 29.5.3 (motor Linux x86-64, 8 CPU, 8 GB). El equipo no tiene Zig, Lua ni compilador de C instalados: todo se compila y se ejecuta dentro de contenedores Linux.
 - **Fuentes:** los identificadores F-xx remiten a [`investigacion.md`](investigacion.md).
 
+> **Estado posterior (fases 2 a 8).** Este documento es el registro de la fase 1 y se conserva como tal. Desde entonces: la prueba de humo de `smoke/` se retiró, porque todas sus comprobaciones viven en la batería principal (`zig build test`, `elf-check`, `cli-check`); sigue en el historial, en el commit `7e19933`. Las versiones fijadas están ahora en [`toolchain.env`](../toolchain.env) y [`build.zig.zon`](../build.zig.zon). libvaxis quedó verificada (sección c) y las decisiones de la sección e se aplicaron.
+
 ## a) Versiones exactas
 
 | Componente | Versión | Publicada | Cómo queda fijada | Fuente |
@@ -15,9 +17,9 @@
 | Capstone | 5.0.9 | 2026-05-28 | SHA-256 del tarball de la etiqueta | F-08 |
 | Imagen base | `debian:13.7-slim` | 2026-11-05 | Digest SHA-256 | F-10 |
 | SQLite (se integra en F7) | 3.54.1 | 2026-10-16 | Pendiente | F-19 |
-| libvaxis (se integra en F7) | commit `25b4bd73` | Rama principal al 2026-11-12 | Pendiente | F-23 |
+| libvaxis (se integra en F7) | commit `25b4bd73` | Rama principal al 2026-11-12 | Commit y hash de paquete en `build.zig.zon` | F-23 |
 
-Los valores completos viven en un solo sitio: [`smoke/Dockerfile`](../smoke/Dockerfile) y [`smoke/build.zig.zon`](../smoke/build.zig.zon).
+En la fase 1 los valores vivían en `smoke/Dockerfile` y `smoke/build.zig.zon`; hoy viven en [`toolchain.env`](../toolchain.env) y [`build.zig.zon`](../build.zig.zon).
 
 **Por qué 0.17.1 y no la 0.15.x del documento de partida.** Es la última estable, y además las tres dependencias de Zig que necesita LENTE ya exigen la serie 0.17. Quedarse en 0.15 obligaría a usar ramas congeladas de ziglua y una API de C (`@cImport`) que ya fue eliminada.
 
@@ -25,7 +27,7 @@ Los valores completos viven en un solo sitio: [`smoke/Dockerfile`](../smoke/Dock
 
 ## b) Prueba de humo
 
-Vive en [`smoke/`](../smoke) y se ejecuta con dos órdenes:
+Vivía en `smoke/` (retirada en la fase 8; ver la nota del principio) y se ejecutaba con dos órdenes:
 
 ```bash
 docker build -t lente-smoke:f1 smoke
@@ -36,9 +38,9 @@ docker run --rm lente-smoke:f1
 
 1. Compila un programa en Zig que incrusta Lua 5.5.1 (ziglua) y enlaza Capstone 5.0.9 de forma estática.
 2. Crea un estado de Lua restringido: solo abre `base`, `string`, `table`, `math` y `utf8`, y elimina `load`, `loadfile`, `dofile`, `require`, `print`, `warn`, `collectgarbage` y `string.dump`.
-3. Ejecuta [`sandbox_check.lua`](../smoke/scripts/sandbox_check.lua), que intenta doce vías de escape (`io.open`, `io.popen`, `os.getenv`, `os.execute`, `os.remove`, `require`, `package.loadlib`, `dofile`, `loadfile`, `load`, `debug.getregistry`, `collectgarbage`) y además hace un cálculo trivial con un dato que le pasa el anfitrión.
-4. Ejecuta [`runaway.lua`](../smoke/scripts/runaway.lua), un bucle infinito, y comprueba que el presupuesto de instrucciones lo aborta.
-5. Compila en el propio repositorio un binario de ejemplo ([`samples/checksum.c`](../smoke/samples/checksum.c)) para x86-64 y para aarch64, lo abre de solo lectura, lo mapea sin permiso de escritura, localiza la función `lente_sample_checksum` en la tabla de símbolos y la desensambla con Capstone.
+3. Ejecuta `sandbox_check.lua`, que intenta doce vías de escape (`io.open`, `io.popen`, `os.getenv`, `os.execute`, `os.remove`, `require`, `package.loadlib`, `dofile`, `loadfile`, `load`, `debug.getregistry`, `collectgarbage`) y además hace un cálculo trivial con un dato que le pasa el anfitrión.
+4. Ejecuta `runaway.lua`, un bucle infinito, y comprueba que el presupuesto de instrucciones lo aborta.
+5. Compila en el propio repositorio un binario de ejemplo ([`samples/checksum.c`](../samples/checksum.c)) para x86-64 y para aarch64, lo abre de solo lectura, lo mapea sin permiso de escritura, localiza la función `lente_sample_checksum` en la tabla de símbolos y la desensambla con Capstone.
 6. Contrasta el resultado con GNU binutils 2.44: dirección y tamaño del símbolo contra `readelf`, y fronteras de instrucción contra `objdump`.
 7. Calcula el SHA-256 de los binarios de ejemplo antes y después del análisis.
 
@@ -134,7 +136,9 @@ RESULT: PASS
 
 **Decisión propuesta: libvaxis, fijada por commit y detrás de una interfaz interna (`src/tui/terminal.zig`)** para que el resto del taller no dependa de ella. FTXUI y ncurses serían la elección natural si el núcleo fuese C o C++ (plan B).
 
-**Estado de la verificación: parcial.** Con Zig 0.17.1, las pruebas unitarias de libvaxis pasan (249 correctas y 3 omitidas en un conjunto, 19 en otro). En esa misma ejecución, uno de los ejemplos de su API en C (`example-c-tty`) no compiló; la causa no se investigó y LENTE no usa esa API. No se llegó a compilar un programa propio contra el módulo. Por eso la primera tarea de la fase de TUI es compilar un esqueleto mínimo; si falla, se pasa a un backend propio reducido (secuencias ANSI y modo crudo de termios).
+**Actualización (fase 7): verificada.** Un programa propio compiló contra el módulo con Zig 0.17.1 y el taller completo funciona: 23 pruebas comparan sus fotogramas como texto y `cli-check` lo abre en una pseudo-terminal real, comprueba que dibuja y que restaura la pantalla al salir. El plan B no hizo falta.
+
+**Estado de la verificación en la fase 1: parcial.** Con Zig 0.17.1, las pruebas unitarias de libvaxis pasan (249 correctas y 3 omitidas en un conjunto, 19 en otro). En esa misma ejecución, uno de los ejemplos de su API en C (`example-c-tty`) no compiló; la causa no se investigó y LENTE no usa esa API. No se llegó a compilar un programa propio contra el módulo. Por eso la primera tarea de la fase de TUI es compilar un esqueleto mínimo; si falla, se pasa a un backend propio reducido (secuencias ANSI y modo crudo de termios).
 
 ## d) Riesgos
 
@@ -167,7 +171,7 @@ Se activa si un fallo de Zig o de una dependencia fijada bloquea más de cuatro 
 
 **Se pierde:** las comprobaciones de límites integradas (hay que sustituirlas por sanitizadores y más fuzzing) y la compilación cruzada inmediata.
 
-## e) Decisiones que necesitan confirmación
+## e) Decisiones que necesitaban confirmación (aplicadas en las fases 2 a 8)
 
 1. Zig **0.17.1**, Lua **5.5.1** y Capstone **5.0.9** en lugar de las versiones del documento de partida.
 2. API de los mapas en **inglés** (`lente.map`, `d:magic`, `d:when`, `d:array`), con la documentación en español.

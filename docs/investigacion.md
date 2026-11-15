@@ -2,7 +2,7 @@
 
 Taller de ingeniería inversa de formatos y binarios para Linux: núcleo en Zig, motor de mapas en Lua.
 
-- **Fecha de consulta de todas las fuentes:** 12 de noviembre de 2026.
+- **Fecha de consulta:** 12 de noviembre de 2026 para las secciones 2.1 a 2.8; 13 y 14 de noviembre de 2026 para la sección 2.9 (fases 2 a 8).
 - **VERIFICADO** = el dato se leyó ese día en la fuente indicada.
 - **SUPUESTO** = no pudo confirmarse en una fuente oficial; se lista en la sección 4 y no debe darse por cierto.
 
@@ -90,6 +90,28 @@ Taller de ingeniería inversa de formatos y binarios para Linux: núcleo en Zig,
 |----|--------|-----|------------------------------|--------|
 | F-33 | GitHub, facturación de Actions | https://docs.github.com/en/billing/concepts/product-billing/github-actions | Los runners estándar alojados por GitHub son gratuitos en repositorios públicos. | VERIFICADO |
 
+### 2.9 Fuentes de las fases 2 a 8
+
+| ID | Fuente | URL | Dato o regla que sale de ahí | Estado |
+|----|--------|-----|------------------------------|--------|
+| F-34 | W3C, PNG (tercera edición) | https://www.w3.org/TR/png-3/ | Firma `89 50 4E 47 0D 0A 1A 0A` (tabla de firmas). | VERIFICADO |
+| F-35 | RFC 1952, formato gzip | https://www.rfc-editor.org/rfc/rfc1952.txt | `ID1 = 31`, `ID2 = 139`. | VERIFICADO |
+| F-36 | PKWARE, APPNOTE.TXT (ZIP) | https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT | Firma de cabecera local `0x04034b50`. | VERIFICADO |
+| F-37 | SQLite, formato de archivo | https://www.sqlite.org/fileformat.html | Cabecera `SQLite format 3\000`. | VERIFICADO |
+| F-38 | OpenSSL, `apps/enc.c` | https://raw.githubusercontent.com/openssl/openssl/master/apps/enc.c | Los datos cifrados con sal empiezan por `Salted__`. | VERIFICADO |
+| F-39 | cryptsetup, `lib/luks1/luks.h` | https://gitlab.com/cryptsetup/cryptsetup/-/raw/main/lib/luks1/luks.h | `LUKS_MAGIC {'L','U','K','S', 0xba, 0xbe}`. | VERIFICADO |
+| F-40 | C2SP, especificación de age | https://raw.githubusercontent.com/C2SP/C2SP/main/age.md | Cabecera `age-encryption.org/v1`. | VERIFICADO |
+| F-41 | RFC 9580, OpenPGP | https://www.rfc-editor.org/rfc/rfc9580.txt | Armadura `-----BEGIN PGP MESSAGE-----`. | VERIFICADO |
+| F-42 | Ansible, cifrado de contenido con Vault | https://docs.ansible.com/ansible/latest/vault_guide/vault_encrypting_content.html | Cabecera `$ANSIBLE_VAULT;1.1;AES256`. | VERIFICADO |
+| F-43 | SQLite, opciones de compilación | https://www.sqlite.org/compile.html | Opciones recomendadas usadas en el build (`SQLITE_DQS=0`, `SQLITE_DEFAULT_MEMSTATUS=0`, `SQLITE_OMIT_DEPRECATED`…). | VERIFICADO |
+| F-44 | SQLite, descargas | https://www.sqlite.org/download.html | Amalgama 3.54.1, SHA3-256 `92281c86…8e30`; coincide con el archivo descargado. | VERIFICADO |
+| F-45 | Debian, paquete kcov | `apt-cache policy kcov` sobre `debian:13.7-slim` | kcov `43+dfsg-1+b4` disponible en Debian 13. | VERIFICADO |
+| F-46 | Prueba propia con kcov en Docker | — | kcov no lee la información de depuración del backend propio de Zig (0 líneas) y sí la de LLVM; dentro de Docker necesita `--security-opt seccomp=unconfined` (con solo `SYS_PTRACE` no arranca). | VERIFICADO por prueba |
+| F-47 | GitHub, publicaciones de acciones | https://api.github.com/repos/actions/checkout/releases/latest y equivalentes | checkout v7.0.1 (`3d3c42e5…`), upload-artifact v7.0.2 (`cf430e03…`), action-gh-release v3.0.4 (`8a0cd651…`), fijadas por SHA de commit. | VERIFICADO |
+| F-48 | gitleaks 8.30.1, sumas publicadas | https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_checksums.txt | SHA-256 del binario linux_x64: `551f6fc8…70eb`, el mismo de la plantilla. | VERIFICADO |
+| F-49 | uucode, licencias en el commit que fija libvaxis | https://github.com/jacobsandlund/uucode/tree/1fb73433bba5d93366c57f23ff2e9d7939746500/licenses | MIT de Björn Höhrmann y Unicode License v3, copiadas en `licenses/uucode/` porque el paquete no las incluye. | VERIFICADO |
+| F-50 | Lua 5.5.1, `src/lua.h` | https://www.tecgraf.puc-rio.br/lua/mirror/ftp/lua-5.5.1.tar.gz | Licencia MIT, "Copyright (C) 1994-2026 Lua.org, PUC-Rio". | VERIFICADO |
+
 ## 3. Reglas derivadas
 
 | Regla | Enunciado | Fuente |
@@ -112,8 +134,8 @@ Taller de ingeniería inversa de formatos y binarios para Linux: núcleo en Zig,
 | S-01 | Los artículos 127–134 del Código de Ingenios siguen vigentes sin cambios. | Se leyó el texto original de 2016 en una copia digitalizada de WIPO Lex. Hay reformas posteriores (una búsqueda apunta a una en junio de 2025) que no se revisaron. Confirmar contra el Registro Oficial y con un abogado antes de publicar `docs/legal.md`. |
 | S-02 | La Ley Orgánica de Protección de Datos Personales exige minimización de datos. | No se consultó el texto de la ley en esta fase. El diseño ya minimiza (alias opcional, rutas relativas), pero la cita exacta queda para `docs/legal.md`. |
 | S-03 | El espejo `www.tecgraf.puc-rio.br/lua/mirror/` es un espejo reconocido por lua.org. | No se pudo abrir la página de espejos. La integridad no depende de ello: el SHA-256 del archivo coincide con el que publica lua.org (F-05). |
-| S-04 | La licencia de notcurses y la de AFL++ son compatibles con el uso previsto. | notcurses queda descartada (ver `verificacion.md`). AFL++ sería solo una herramienta externa de pruebas; su licencia se revisa si llega a usarse. |
-| S-05 | El SHA-256 de `capstone-5.0.9.tar.gz` (`0619da31…c0f9`) corresponde a la publicación oficial. | GitHub no publica sumas para los archivos generados de cada etiqueta: se calculó al descargarlo desde el repositorio oficial y queda fijado desde ahora. |
+| S-04 | ~~La licencia de notcurses y la de AFL++ son compatibles con el uso previsto.~~ | **Cerrado**: no se usa ninguna de las dos. La TUI usa libvaxis (MIT) y el fuzzing, el fuzzer integrado de Zig. |
+| S-05 | El tarball de la etiqueta 5.0.9 de Capstone corresponde a la publicación oficial. | GitHub no publica sumas para los archivos generados de cada etiqueta: se descargó del repositorio oficial y queda fijado por su hash de paquete en `build.zig.zon`. |
 
 ## 5. Diferencias con el documento de partida
 
@@ -126,3 +148,6 @@ Taller de ingeniería inversa de formatos y binarios para Linux: núcleo en Zig,
 | TUI | notcurses o propia | libvaxis nativa en Zig y al día con 0.17 | libvaxis (ver `verificacion.md`) |
 | Base legal | "contempla excepciones para interoperabilidad" (fuente: blog de un estudio jurídico) | Art. 134 num. 3 y 4, texto oficial | Citar el artículo; mantener la revisión por abogado |
 | API de los mapas | Ejemplo en español (`lente.mapa`, `d:magico`, `d:cuando`) | Regla del proyecto: código en inglés | API en inglés (`lente.map`, `d:magic`, `d:when`); documentación en español |
+| Fuzzing | AFL++ o libFuzzer | El fuzzer integrado de Zig funciona con este montaje (con el backend LLVM) | Fuzzer integrado: sin herramientas externas |
+| Detección de tipo | libmagic opcional | Una tabla de firmas basta para los formatos del proyecto | Tabla propia en `src/core/magic.zon`, con las fuentes F-34 a F-37; sin dependencia del sistema |
+| Formatos de ejemplo | "imagen simple, contenedor, ELF" | — | MFMT y LARC, inventados para el proyecto, y ELF |

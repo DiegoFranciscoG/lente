@@ -1,0 +1,716 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1122 594" role="img" aria-label="sample-x86_64">
+  <rect width="100%" height="100%" rx="10" fill="#0B0F14"/>
+  <g font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" xml:space="preserve">
+    <rect x="12" y="12" width="1098" height="19" fill="#121923"/>
+    <text y="26" fill="#F5A524" font-weight="bold" x="21 30 39 48 57 66 75 84 93">◎ LENTE  </text>
+    <text y="26" fill="#E6EDF3" font-weight="bold" x="102 111 120 129 138 147 156 165 174 183 192 201 210">sample-x86_64</text>
+    <text y="26" fill="#8B98A8" x="228 237 246 255 264 273 282 291 300 309 318 327 336 345 354 363 372 381 390 399 408 417 426 435 444 453 462 471 480 489 498 507 516 525 534 543 552 561 570 579 588 597 606 615 624 633 642 651 660 669 678 687 696 705 714 723 732 741 750 759 768 777 786 795 804 813 822 831 840 849 858 867 876 885 894 903 912 921 930 939 948 957 966 975 984 993 1002 1011 1020 1029 1038 1047 1056 1065 1074 1083 1092 1101">· elf · 664664 bytes                                                                    mapa: elf </text>
+    <text y="45" fill="#F5A524" font-weight="bold" x="21 30 39 48 57 66 75 84 93 102 111 120">[ESTRUCTURA]</text>
+    <text y="45" fill="#2A3644" x="381">│</text>
+    <text y="45" fill="#8B98A8" x="399 408 417">HEX</text>
+    <text y="64" fill="#8B98A8" x="21">▾</text>
+    <text y="64" fill="#E6EDF3" x="39 48 57 66 75">elf  </text>
+    <text y="64" fill="#7D8A9A" x="84 93 102 111 120 129 138 147">6 campos</text>
+    <text y="64" fill="#2A3644" x="381">│</text>
+    <text y="64" fill="#56C2E6" x="399 408 417 426 435 444 453 462">00000000</text>
+    <text y="64" fill="#E6EDF3" x="498 507 516">7F </text>
+    <text y="64" fill="#7BD88F" x="525 534">45</text>
+    <text y="64" fill="#7BD88F" x="552 561">4C</text>
+    <text y="64" fill="#7BD88F" x="579 588">46</text>
+    <text y="64" fill="#E6EDF3" x="606 615 624 633 642 651 660 669 678">02 01 01 </text>
+    <text y="64" fill="#7D8A9A" x="687 696">00</text>
+    <text y="64" fill="#7D8A9A" x="723 732">00</text>
+    <text y="64" fill="#7D8A9A" x="750 759">00</text>
+    <text y="64" fill="#7D8A9A" x="777 786">00</text>
+    <text y="64" fill="#7D8A9A" x="804 813">00</text>
+    <text y="64" fill="#7D8A9A" x="831 840">00</text>
+    <text y="64" fill="#7D8A9A" x="858 867">00</text>
+    <text y="64" fill="#7D8A9A" x="885 894">00</text>
+    <text y="64" fill="#7D8A9A" x="912 921">00</text>
+    <text y="64" fill="#2A3644" x="939">|</text>
+    <text y="64" fill="#E6EDF3" x="948">.</text>
+    <text y="64" fill="#7BD88F" x="957 966 975">ELF</text>
+    <text y="64" fill="#E6EDF3" x="984 993 1002">...</text>
+    <text y="64" fill="#7D8A9A" x="1011 1020 1029 1038 1047 1056 1065 1074 1083">.........</text>
+    <text y="64" fill="#2A3644" x="1092">|</text>
+    <text y="83" fill="#8B98A8" x="39">▾</text>
+    <text y="83" fill="#E6EDF3" x="57 66 75 84 93 102 111 120">header  </text>
+    <text y="83" fill="#7D8A9A" x="129 138 147 156 165 174 183 192 201">14 campos</text>
+    <text y="83" fill="#2A3644" x="381">│</text>
+    <text y="83" fill="#56C2E6" x="399 408 417 426 435 444 453 462">00000010</text>
+    <text y="83" fill="#E6EDF3" x="498 507 516">02 </text>
+    <text y="83" fill="#7D8A9A" x="525 534">00</text>
+    <text y="83" fill="#F5A524" font-weight="bold" x="543 552 561">[3E</text>
+    <text y="83" fill="#F5A524" font-weight="bold" x="579 588 597">00]</text>
+    <text y="83" fill="#E6EDF3" x="606 615 624">01 </text>
+    <text y="83" fill="#7D8A9A" x="633 642">00</text>
+    <text y="83" fill="#7D8A9A" x="660 669">00</text>
+    <text y="83" fill="#7D8A9A" x="687 696">00</text>
+    <text y="83" fill="#B48EF7" x="723 732">D4</text>
+    <text y="83" fill="#E6EDF3" x="750 759 768">14 </text>
+    <text y="83" fill="#7D8A9A" x="777 786">00</text>
+    <text y="83" fill="#E6EDF3" x="804 813 822">01 </text>
+    <text y="83" fill="#7D8A9A" x="831 840">00</text>
+    <text y="83" fill="#7D8A9A" x="858 867">00</text>
+    <text y="83" fill="#7D8A9A" x="885 894">00</text>
+    <text y="83" fill="#7D8A9A" x="912 921">00</text>
+    <text y="83" fill="#2A3644" x="939">|</text>
+    <text y="83" fill="#E6EDF3" x="948">.</text>
+    <text y="83" fill="#7D8A9A" x="957">.</text>
+    <text y="83" fill="#F5A524" font-weight="bold" x="966 975">&gt;.</text>
+    <text y="83" fill="#E6EDF3" x="984">.</text>
+    <text y="83" fill="#7D8A9A" x="993 1002 1011">...</text>
+    <text y="83" fill="#B48EF7" x="1020">.</text>
+    <text y="83" fill="#E6EDF3" x="1029">.</text>
+    <text y="83" fill="#7D8A9A" x="1038">.</text>
+    <text y="83" fill="#E6EDF3" x="1047">.</text>
+    <text y="83" fill="#7D8A9A" x="1056 1065 1074 1083">....</text>
+    <text y="83" fill="#2A3644" x="1092">|</text>
+    <text y="102" fill="#8B98A8" x="57">▸</text>
+    <text y="102" fill="#E6EDF3" x="75 84 93 102 111 120 129 138 147">e_ident  </text>
+    <text y="102" fill="#7D8A9A" x="156 165 174 183 192 201 210 219">7 campos</text>
+    <text y="102" fill="#2A3644" x="381">│</text>
+    <text y="102" fill="#56C2E6" x="399 408 417 426 435 444 453 462">00000020</text>
+    <text y="102" fill="#7BD88F" x="498 507">40</text>
+    <text y="102" fill="#7D8A9A" x="525 534">00</text>
+    <text y="102" fill="#7D8A9A" x="552 561">00</text>
+    <text y="102" fill="#7D8A9A" x="579 588">00</text>
+    <text y="102" fill="#7D8A9A" x="606 615">00</text>
+    <text y="102" fill="#7D8A9A" x="633 642">00</text>
+    <text y="102" fill="#7D8A9A" x="660 669">00</text>
+    <text y="102" fill="#7D8A9A" x="687 696">00</text>
+    <text y="102" fill="#7BD88F" x="723 732">58</text>
+    <text y="102" fill="#E6EDF3" x="750 759 768 777 786 795">1F 0A </text>
+    <text y="102" fill="#7D8A9A" x="804 813">00</text>
+    <text y="102" fill="#7D8A9A" x="831 840">00</text>
+    <text y="102" fill="#7D8A9A" x="858 867">00</text>
+    <text y="102" fill="#7D8A9A" x="885 894">00</text>
+    <text y="102" fill="#7D8A9A" x="912 921">00</text>
+    <text y="102" fill="#2A3644" x="939">|</text>
+    <text y="102" fill="#7BD88F" x="948">@</text>
+    <text y="102" fill="#7D8A9A" x="957 966 975 984 993 1002 1011">.......</text>
+    <text y="102" fill="#7BD88F" x="1020">X</text>
+    <text y="102" fill="#E6EDF3" x="1029 1038">..</text>
+    <text y="102" fill="#7D8A9A" x="1047 1056 1065 1074 1083">.....</text>
+    <text y="102" fill="#2A3644" x="1092">|</text>
+    <text y="121" fill="#E6EDF3" x="75 84 93 102 111 120 129 138">e_type  </text>
+    <text y="121" fill="#8B98A8" x="147">2</text>
+    <text y="121" fill="#56C2E6" x="174 183 192 201">EXEC</text>
+    <text y="121" fill="#2A3644" x="381">│</text>
+    <text y="121" fill="#56C2E6" x="399 408 417 426 435 444 453 462">00000030</text>
+    <text y="121" fill="#7D8A9A" x="498 507">00</text>
+    <text y="121" fill="#7D8A9A" x="525 534">00</text>
+    <text y="121" fill="#7D8A9A" x="552 561">00</text>
+    <text y="121" fill="#7D8A9A" x="579 588">00</text>
+    <text y="121" fill="#7BD88F" x="606 615">40</text>
+    <text y="121" fill="#7D8A9A" x="633 642">00</text>
+    <text y="121" fill="#7BD88F" x="660 669">38</text>
+    <text y="121" fill="#7D8A9A" x="687 696">00</text>
+    <text y="121" fill="#E6EDF3" x="723 732 741">06 </text>
+    <text y="121" fill="#7D8A9A" x="750 759">00</text>
+    <text y="121" fill="#7BD88F" x="777 786">40</text>
+    <text y="121" fill="#7D8A9A" x="804 813">00</text>
+    <text y="121" fill="#E6EDF3" x="831 840 849">14 </text>
+    <text y="121" fill="#7D8A9A" x="858 867">00</text>
+    <text y="121" fill="#E6EDF3" x="885 894 903">12 </text>
+    <text y="121" fill="#7D8A9A" x="912 921">00</text>
+    <text y="121" fill="#2A3644" x="939">|</text>
+    <text y="121" fill="#7D8A9A" x="948 957 966 975">....</text>
+    <text y="121" fill="#7BD88F" x="984">@</text>
+    <text y="121" fill="#7D8A9A" x="993">.</text>
+    <text y="121" fill="#7BD88F" x="1002">8</text>
+    <text y="121" fill="#7D8A9A" x="1011">.</text>
+    <text y="121" fill="#E6EDF3" x="1020">.</text>
+    <text y="121" fill="#7D8A9A" x="1029">.</text>
+    <text y="121" fill="#7BD88F" x="1038">@</text>
+    <text y="121" fill="#7D8A9A" x="1047">.</text>
+    <text y="121" fill="#E6EDF3" x="1056">.</text>
+    <text y="121" fill="#7D8A9A" x="1065">.</text>
+    <text y="121" fill="#E6EDF3" x="1074">.</text>
+    <text y="121" fill="#7D8A9A" x="1083">.</text>
+    <text y="121" fill="#2A3644" x="1092">|</text>
+    <text y="140" fill="#F5A524" font-weight="bold" x="12">»</text>
+    <text y="140" fill="#F5A524" font-weight="bold" x="75 84 93 102 111 120 129 138 147">e_machine</text>
+    <text y="140" fill="#8B98A8" x="174 183 192 201 210 219 228 237 246">62 (0x3E)</text>
+    <text y="140" fill="#56C2E6" x="273 282 291 300 309 318">X86_64</text>
+    <text y="140" fill="#2A3644" x="381">│</text>
+    <text y="140" fill="#56C2E6" x="399 408 417 426 435 444 453 462">00000040</text>
+    <text y="140" fill="#E6EDF3" x="498 507 516">06 </text>
+    <text y="140" fill="#7D8A9A" x="525 534">00</text>
+    <text y="140" fill="#7D8A9A" x="552 561">00</text>
+    <text y="140" fill="#7D8A9A" x="579 588">00</text>
+    <text y="140" fill="#E6EDF3" x="606 615 624">04 </text>
+    <text y="140" fill="#7D8A9A" x="633 642">00</text>
+    <text y="140" fill="#7D8A9A" x="660 669">00</text>
+    <text y="140" fill="#7D8A9A" x="687 696">00</text>
+    <text y="140" fill="#7BD88F" x="723 732">40</text>
+    <text y="140" fill="#7D8A9A" x="750 759">00</text>
+    <text y="140" fill="#7D8A9A" x="777 786">00</text>
+    <text y="140" fill="#7D8A9A" x="804 813">00</text>
+    <text y="140" fill="#7D8A9A" x="831 840">00</text>
+    <text y="140" fill="#7D8A9A" x="858 867">00</text>
+    <text y="140" fill="#7D8A9A" x="885 894">00</text>
+    <text y="140" fill="#7D8A9A" x="912 921">00</text>
+    <text y="140" fill="#2A3644" x="939">|</text>
+    <text y="140" fill="#E6EDF3" x="948">.</text>
+    <text y="140" fill="#7D8A9A" x="957 966 975">...</text>
+    <text y="140" fill="#E6EDF3" x="984">.</text>
+    <text y="140" fill="#7D8A9A" x="993 1002 1011">...</text>
+    <text y="140" fill="#7BD88F" x="1020">@</text>
+    <text y="140" fill="#7D8A9A" x="1029 1038 1047 1056 1065 1074 1083">.......</text>
+    <text y="140" fill="#2A3644" x="1092">|</text>
+    <text y="159" fill="#E6EDF3" x="75 84 93 102 111 120 129 138 147 156 165">e_version  </text>
+    <text y="159" fill="#8B98A8" x="174">1</text>
+    <text y="159" fill="#2A3644" x="381">│</text>
+    <text y="159" fill="#56C2E6" x="399 408 417 426 435 444 453 462">00000050</text>
+    <text y="159" fill="#7BD88F" x="498 507">40</text>
+    <text y="159" fill="#7D8A9A" x="525 534">00</text>
+    <text y="159" fill="#7D8A9A" x="552 561">00</text>
+    <text y="159" fill="#E6EDF3" x="579 588 597">01 </text>
+    <text y="159" fill="#7D8A9A" x="606 615">00</text>
+    <text y="159" fill="#7D8A9A" x="633 642">00</text>
+    <text y="159" fill="#7D8A9A" x="660 669">00</text>
+    <text y="159" fill="#7D8A9A" x="687 696">00</text>
+    <text y="159" fill="#7BD88F" x="723 732">40</text>
+    <text y="159" fill="#7D8A9A" x="750 759">00</text>
+    <text y="159" fill="#7D8A9A" x="777 786">00</text>
+    <text y="159" fill="#E6EDF3" x="804 813 822">01 </text>
+    <text y="159" fill="#7D8A9A" x="831 840">00</text>
+    <text y="159" fill="#7D8A9A" x="858 867">00</text>
+    <text y="159" fill="#7D8A9A" x="885 894">00</text>
+    <text y="159" fill="#7D8A9A" x="912 921">00</text>
+    <text y="159" fill="#2A3644" x="939">|</text>
+    <text y="159" fill="#7BD88F" x="948">@</text>
+    <text y="159" fill="#7D8A9A" x="957 966">..</text>
+    <text y="159" fill="#E6EDF3" x="975">.</text>
+    <text y="159" fill="#7D8A9A" x="984 993 1002 1011">....</text>
+    <text y="159" fill="#7BD88F" x="1020">@</text>
+    <text y="159" fill="#7D8A9A" x="1029 1038">..</text>
+    <text y="159" fill="#E6EDF3" x="1047">.</text>
+    <text y="159" fill="#7D8A9A" x="1056 1065 1074 1083">....</text>
+    <text y="159" fill="#2A3644" x="1092">|</text>
+    <text y="178" fill="#E6EDF3" x="75 84 93 102 111 120 129 138 147">e_entry  </text>
+    <text y="178" fill="#8B98A8" x="156 165 174 183 192 201 210 219 228 237 246 255 264 273 282 291 300 309 318 327">16782548 (0x10014D4)</text>
+    <text y="178" fill="#2A3644" x="381">│</text>
+    <text y="178" fill="#56C2E6" x="399 408 417 426 435 444 453 462">00000060</text>
+    <text y="178" fill="#7BD88F" x="498 507">50</text>
+    <text y="178" fill="#E6EDF3" x="525 534 543">01 </text>
+    <text y="178" fill="#7D8A9A" x="552 561">00</text>
+    <text y="178" fill="#7D8A9A" x="579 588">00</text>
+    <text y="178" fill="#7D8A9A" x="606 615">00</text>
+    <text y="178" fill="#7D8A9A" x="633 642">00</text>
+    <text y="178" fill="#7D8A9A" x="660 669">00</text>
+    <text y="178" fill="#7D8A9A" x="687 696">00</text>
+    <text y="178" fill="#7BD88F" x="723 732">50</text>
+    <text y="178" fill="#E6EDF3" x="750 759 768">01 </text>
+    <text y="178" fill="#7D8A9A" x="777 786">00</text>
+    <text y="178" fill="#7D8A9A" x="804 813">00</text>
+    <text y="178" fill="#7D8A9A" x="831 840">00</text>
+    <text y="178" fill="#7D8A9A" x="858 867">00</text>
+    <text y="178" fill="#7D8A9A" x="885 894">00</text>
+    <text y="178" fill="#7D8A9A" x="912 921">00</text>
+    <text y="178" fill="#2A3644" x="939">|</text>
+    <text y="178" fill="#7BD88F" x="948">P</text>
+    <text y="178" fill="#E6EDF3" x="957">.</text>
+    <text y="178" fill="#7D8A9A" x="966 975 984 993 1002 1011">......</text>
+    <text y="178" fill="#7BD88F" x="1020">P</text>
+    <text y="178" fill="#E6EDF3" x="1029">.</text>
+    <text y="178" fill="#7D8A9A" x="1038 1047 1056 1065 1074 1083">......</text>
+    <text y="178" fill="#2A3644" x="1092">|</text>
+    <text y="197" fill="#E6EDF3" x="75 84 93 102 111 120 129 138 147">e_phoff  </text>
+    <text y="197" fill="#8B98A8" x="156 165 174 183 192 201 210 219 228">64 (0x40)</text>
+    <text y="197" fill="#2A3644" x="381">│</text>
+    <text y="197" fill="#56C2E6" x="399 408 417 426 435 444 453 462">00000070</text>
+    <text y="197" fill="#E6EDF3" x="498 507 516">08 </text>
+    <text y="197" fill="#7D8A9A" x="525 534">00</text>
+    <text y="197" fill="#7D8A9A" x="552 561">00</text>
+    <text y="197" fill="#7D8A9A" x="579 588">00</text>
+    <text y="197" fill="#7D8A9A" x="606 615">00</text>
+    <text y="197" fill="#7D8A9A" x="633 642">00</text>
+    <text y="197" fill="#7D8A9A" x="660 669">00</text>
+    <text y="197" fill="#7D8A9A" x="687 696">00</text>
+    <text y="197" fill="#E6EDF3" x="723 732 741">01 </text>
+    <text y="197" fill="#7D8A9A" x="750 759">00</text>
+    <text y="197" fill="#7D8A9A" x="777 786">00</text>
+    <text y="197" fill="#7D8A9A" x="804 813">00</text>
+    <text y="197" fill="#E6EDF3" x="831 840 849">04 </text>
+    <text y="197" fill="#7D8A9A" x="858 867">00</text>
+    <text y="197" fill="#7D8A9A" x="885 894">00</text>
+    <text y="197" fill="#7D8A9A" x="912 921">00</text>
+    <text y="197" fill="#2A3644" x="939">|</text>
+    <text y="197" fill="#E6EDF3" x="948">.</text>
+    <text y="197" fill="#7D8A9A" x="957 966 975 984 993 1002 1011">.......</text>
+    <text y="197" fill="#E6EDF3" x="1020">.</text>
+    <text y="197" fill="#7D8A9A" x="1029 1038 1047">...</text>
+    <text y="197" fill="#E6EDF3" x="1056">.</text>
+    <text y="197" fill="#7D8A9A" x="1065 1074 1083">...</text>
+    <text y="197" fill="#2A3644" x="1092">|</text>
+    <text y="216" fill="#E6EDF3" x="75 84 93 102 111 120 129 138 147">e_shoff  </text>
+    <text y="216" fill="#8B98A8" x="156 165 174 183 192 201 210 219 228 237 246 255 264 273 282 291">663384 (0xA1F58)</text>
+    <text y="216" fill="#2A3644" x="381">│</text>
+    <text y="216" fill="#56C2E6" x="399 408 417 426 435 444 453 462">00000080</text>
+    <text y="216" fill="#7D8A9A" x="498 507">00</text>
+    <text y="216" fill="#7D8A9A" x="525 534">00</text>
+    <text y="216" fill="#7D8A9A" x="552 561">00</text>
+    <text y="216" fill="#7D8A9A" x="579 588">00</text>
+    <text y="216" fill="#7D8A9A" x="606 615">00</text>
+    <text y="216" fill="#7D8A9A" x="633 642">00</text>
+    <text y="216" fill="#7D8A9A" x="660 669">00</text>
+    <text y="216" fill="#7D8A9A" x="687 696">00</text>
+    <text y="216" fill="#7D8A9A" x="723 732">00</text>
+    <text y="216" fill="#7D8A9A" x="750 759">00</text>
+    <text y="216" fill="#7D8A9A" x="777 786">00</text>
+    <text y="216" fill="#E6EDF3" x="804 813 822">01 </text>
+    <text y="216" fill="#7D8A9A" x="831 840">00</text>
+    <text y="216" fill="#7D8A9A" x="858 867">00</text>
+    <text y="216" fill="#7D8A9A" x="885 894">00</text>
+    <text y="216" fill="#7D8A9A" x="912 921">00</text>
+    <text y="216" fill="#2A3644" x="939">|</text>
+    <text y="216" fill="#7D8A9A" x="948 957 966 975 984 993 1002 1011 1020 1029 1038">...........</text>
+    <text y="216" fill="#E6EDF3" x="1047">.</text>
+    <text y="216" fill="#7D8A9A" x="1056 1065 1074 1083">....</text>
+    <text y="216" fill="#2A3644" x="1092">|</text>
+    <text y="235" fill="#E6EDF3" x="75 84 93 102 111 120 129 138 147">e_flags  </text>
+    <text y="235" fill="#8B98A8" x="156">0</text>
+    <text y="235" fill="#2A3644" x="381">│</text>
+    <text y="235" fill="#56C2E6" x="399 408 417 426 435 444 453 462">00000090</text>
+    <text y="235" fill="#7D8A9A" x="498 507">00</text>
+    <text y="235" fill="#7D8A9A" x="525 534">00</text>
+    <text y="235" fill="#7D8A9A" x="552 561">00</text>
+    <text y="235" fill="#E6EDF3" x="579 588 597">01 </text>
+    <text y="235" fill="#7D8A9A" x="606 615">00</text>
+    <text y="235" fill="#7D8A9A" x="633 642">00</text>
+    <text y="235" fill="#7D8A9A" x="660 669">00</text>
+    <text y="235" fill="#7D8A9A" x="687 696">00</text>
+    <text y="235" fill="#B48EF7" x="723 732">D4</text>
+    <text y="235" fill="#E6EDF3" x="750 759 768">04 </text>
+    <text y="235" fill="#7D8A9A" x="777 786">00</text>
+    <text y="235" fill="#7D8A9A" x="804 813">00</text>
+    <text y="235" fill="#7D8A9A" x="831 840">00</text>
+    <text y="235" fill="#7D8A9A" x="858 867">00</text>
+    <text y="235" fill="#7D8A9A" x="885 894">00</text>
+    <text y="235" fill="#7D8A9A" x="912 921">00</text>
+    <text y="235" fill="#2A3644" x="939">|</text>
+    <text y="235" fill="#7D8A9A" x="948 957 966">...</text>
+    <text y="235" fill="#E6EDF3" x="975">.</text>
+    <text y="235" fill="#7D8A9A" x="984 993 1002 1011">....</text>
+    <text y="235" fill="#B48EF7" x="1020">.</text>
+    <text y="235" fill="#E6EDF3" x="1029">.</text>
+    <text y="235" fill="#7D8A9A" x="1038 1047 1056 1065 1074 1083">......</text>
+    <text y="235" fill="#2A3644" x="1092">|</text>
+    <text y="254" fill="#E6EDF3" x="75 84 93 102 111 120 129 138 147 156">e_ehsize  </text>
+    <text y="254" fill="#8B98A8" x="165 174 183 192 201 210 219 228 237">64 (0x40)</text>
+    <text y="254" fill="#2A3644" x="381">│</text>
+    <text y="254" fill="#56C2E6" x="399 408 417 426 435 444 453 462">000000A0</text>
+    <text y="254" fill="#B48EF7" x="498 507">D4</text>
+    <text y="254" fill="#E6EDF3" x="525 534 543">04 </text>
+    <text y="254" fill="#7D8A9A" x="552 561">00</text>
+    <text y="254" fill="#7D8A9A" x="579 588">00</text>
+    <text y="254" fill="#7D8A9A" x="606 615">00</text>
+    <text y="254" fill="#7D8A9A" x="633 642">00</text>
+    <text y="254" fill="#7D8A9A" x="660 669">00</text>
+    <text y="254" fill="#7D8A9A" x="687 696">00</text>
+    <text y="254" fill="#7D8A9A" x="723 732">00</text>
+    <text y="254" fill="#E6EDF3" x="750 759 768">10 </text>
+    <text y="254" fill="#7D8A9A" x="777 786">00</text>
+    <text y="254" fill="#7D8A9A" x="804 813">00</text>
+    <text y="254" fill="#7D8A9A" x="831 840">00</text>
+    <text y="254" fill="#7D8A9A" x="858 867">00</text>
+    <text y="254" fill="#7D8A9A" x="885 894">00</text>
+    <text y="254" fill="#7D8A9A" x="912 921">00</text>
+    <text y="254" fill="#2A3644" x="939">|</text>
+    <text y="254" fill="#B48EF7" x="948">.</text>
+    <text y="254" fill="#E6EDF3" x="957">.</text>
+    <text y="254" fill="#7D8A9A" x="966 975 984 993 1002 1011 1020">.......</text>
+    <text y="254" fill="#E6EDF3" x="1029">.</text>
+    <text y="254" fill="#7D8A9A" x="1038 1047 1056 1065 1074 1083">......</text>
+    <text y="254" fill="#2A3644" x="1092">|</text>
+    <text y="273" fill="#E6EDF3" x="75 84 93 102 111 120 129 138 147 156 165 174 183">e_phentsize  </text>
+    <text y="273" fill="#8B98A8" x="192 201 210 219 228 237 246 255 264">56 (0x38)</text>
+    <text y="273" fill="#2A3644" x="381">│</text>
+    <text y="273" fill="#56C2E6" x="399 408 417 426 435 444 453 462">000000B0</text>
+    <text y="273" fill="#E6EDF3" x="498 507 516">01 </text>
+    <text y="273" fill="#7D8A9A" x="525 534">00</text>
+    <text y="273" fill="#7D8A9A" x="552 561">00</text>
+    <text y="273" fill="#7D8A9A" x="579 588">00</text>
+    <text y="273" fill="#E6EDF3" x="606 615 624">05 </text>
+    <text y="273" fill="#7D8A9A" x="633 642">00</text>
+    <text y="273" fill="#7D8A9A" x="660 669">00</text>
+    <text y="273" fill="#7D8A9A" x="687 696">00</text>
+    <text y="273" fill="#B48EF7" x="723 732">D4</text>
+    <text y="273" fill="#E6EDF3" x="750 759 768">04 </text>
+    <text y="273" fill="#7D8A9A" x="777 786">00</text>
+    <text y="273" fill="#7D8A9A" x="804 813">00</text>
+    <text y="273" fill="#7D8A9A" x="831 840">00</text>
+    <text y="273" fill="#7D8A9A" x="858 867">00</text>
+    <text y="273" fill="#7D8A9A" x="885 894">00</text>
+    <text y="273" fill="#7D8A9A" x="912 921">00</text>
+    <text y="273" fill="#2A3644" x="939">|</text>
+    <text y="273" fill="#E6EDF3" x="948">.</text>
+    <text y="273" fill="#7D8A9A" x="957 966 975">...</text>
+    <text y="273" fill="#E6EDF3" x="984">.</text>
+    <text y="273" fill="#7D8A9A" x="993 1002 1011">...</text>
+    <text y="273" fill="#B48EF7" x="1020">.</text>
+    <text y="273" fill="#E6EDF3" x="1029">.</text>
+    <text y="273" fill="#7D8A9A" x="1038 1047 1056 1065 1074 1083">......</text>
+    <text y="273" fill="#2A3644" x="1092">|</text>
+    <text y="292" fill="#E6EDF3" x="75 84 93 102 111 120 129 138 147">e_phnum  </text>
+    <text y="292" fill="#8B98A8" x="156">6</text>
+    <text y="292" fill="#2A3644" x="381">│</text>
+    <text y="292" fill="#56C2E6" x="399 408 417 426 435 444 453 462">000000C0</text>
+    <text y="292" fill="#B48EF7" x="498 507">D4</text>
+    <text y="292" fill="#E6EDF3" x="525 534 543">14 </text>
+    <text y="292" fill="#7D8A9A" x="552 561">00</text>
+    <text y="292" fill="#E6EDF3" x="579 588 597">01 </text>
+    <text y="292" fill="#7D8A9A" x="606 615">00</text>
+    <text y="292" fill="#7D8A9A" x="633 642">00</text>
+    <text y="292" fill="#7D8A9A" x="660 669">00</text>
+    <text y="292" fill="#7D8A9A" x="687 696">00</text>
+    <text y="292" fill="#B48EF7" x="723 732">D4</text>
+    <text y="292" fill="#E6EDF3" x="750 759 768">14 </text>
+    <text y="292" fill="#7D8A9A" x="777 786">00</text>
+    <text y="292" fill="#E6EDF3" x="804 813 822">01 </text>
+    <text y="292" fill="#7D8A9A" x="831 840">00</text>
+    <text y="292" fill="#7D8A9A" x="858 867">00</text>
+    <text y="292" fill="#7D8A9A" x="885 894">00</text>
+    <text y="292" fill="#7D8A9A" x="912 921">00</text>
+    <text y="292" fill="#2A3644" x="939">|</text>
+    <text y="292" fill="#B48EF7" x="948">.</text>
+    <text y="292" fill="#E6EDF3" x="957">.</text>
+    <text y="292" fill="#7D8A9A" x="966">.</text>
+    <text y="292" fill="#E6EDF3" x="975">.</text>
+    <text y="292" fill="#7D8A9A" x="984 993 1002 1011">....</text>
+    <text y="292" fill="#B48EF7" x="1020">.</text>
+    <text y="292" fill="#E6EDF3" x="1029">.</text>
+    <text y="292" fill="#7D8A9A" x="1038">.</text>
+    <text y="292" fill="#E6EDF3" x="1047">.</text>
+    <text y="292" fill="#7D8A9A" x="1056 1065 1074 1083">....</text>
+    <text y="292" fill="#2A3644" x="1092">|</text>
+    <text y="311" fill="#E6EDF3" x="75 84 93 102 111 120 129 138 147 156 165 174 183">e_shentsize  </text>
+    <text y="311" fill="#8B98A8" x="192 201 210 219 228 237 246 255 264">64 (0x40)</text>
+    <text y="311" fill="#2A3644" x="381">│</text>
+    <text y="311" fill="#56C2E6" x="399 408 417 426 435 444 453 462">000000D0</text>
+    <text y="311" fill="#B48EF7" x="498 507">BD</text>
+    <text y="311" fill="#E6EDF3" x="525 534 543">05 </text>
+    <text y="311" fill="#7D8A9A" x="552 561">00</text>
+    <text y="311" fill="#7D8A9A" x="579 588">00</text>
+    <text y="311" fill="#7D8A9A" x="606 615">00</text>
+    <text y="311" fill="#7D8A9A" x="633 642">00</text>
+    <text y="311" fill="#7D8A9A" x="660 669">00</text>
+    <text y="311" fill="#7D8A9A" x="687 696">00</text>
+    <text y="311" fill="#B48EF7" x="723 732">BD</text>
+    <text y="311" fill="#E6EDF3" x="750 759 768">05 </text>
+    <text y="311" fill="#7D8A9A" x="777 786">00</text>
+    <text y="311" fill="#7D8A9A" x="804 813">00</text>
+    <text y="311" fill="#7D8A9A" x="831 840">00</text>
+    <text y="311" fill="#7D8A9A" x="858 867">00</text>
+    <text y="311" fill="#7D8A9A" x="885 894">00</text>
+    <text y="311" fill="#7D8A9A" x="912 921">00</text>
+    <text y="311" fill="#2A3644" x="939">|</text>
+    <text y="311" fill="#B48EF7" x="948">.</text>
+    <text y="311" fill="#E6EDF3" x="957">.</text>
+    <text y="311" fill="#7D8A9A" x="966 975 984 993 1002 1011">......</text>
+    <text y="311" fill="#B48EF7" x="1020">.</text>
+    <text y="311" fill="#E6EDF3" x="1029">.</text>
+    <text y="311" fill="#7D8A9A" x="1038 1047 1056 1065 1074 1083">......</text>
+    <text y="311" fill="#2A3644" x="1092">|</text>
+    <text y="330" fill="#E6EDF3" x="75 84 93 102 111 120 129 138 147">e_shnum  </text>
+    <text y="330" fill="#8B98A8" x="156 165 174 183 192 201 210 219 228">20 (0x14)</text>
+    <text y="330" fill="#2A3644" x="381">│</text>
+    <text y="330" fill="#56C2E6" x="399 408 417 426 435 444 453 462">000000E0</text>
+    <text y="330" fill="#7D8A9A" x="498 507">00</text>
+    <text y="330" fill="#E6EDF3" x="525 534 543">10 </text>
+    <text y="330" fill="#7D8A9A" x="552 561">00</text>
+    <text y="330" fill="#7D8A9A" x="579 588">00</text>
+    <text y="330" fill="#7D8A9A" x="606 615">00</text>
+    <text y="330" fill="#7D8A9A" x="633 642">00</text>
+    <text y="330" fill="#7D8A9A" x="660 669">00</text>
+    <text y="330" fill="#7D8A9A" x="687 696">00</text>
+    <text y="330" fill="#E6EDF3" x="723 732 741">01 </text>
+    <text y="330" fill="#7D8A9A" x="750 759">00</text>
+    <text y="330" fill="#7D8A9A" x="777 786">00</text>
+    <text y="330" fill="#7D8A9A" x="804 813">00</text>
+    <text y="330" fill="#E6EDF3" x="831 840 849">06 </text>
+    <text y="330" fill="#7D8A9A" x="858 867">00</text>
+    <text y="330" fill="#7D8A9A" x="885 894">00</text>
+    <text y="330" fill="#7D8A9A" x="912 921">00</text>
+    <text y="330" fill="#2A3644" x="939">|</text>
+    <text y="330" fill="#7D8A9A" x="948">.</text>
+    <text y="330" fill="#E6EDF3" x="957">.</text>
+    <text y="330" fill="#7D8A9A" x="966 975 984 993 1002 1011">......</text>
+    <text y="330" fill="#E6EDF3" x="1020">.</text>
+    <text y="330" fill="#7D8A9A" x="1029 1038 1047">...</text>
+    <text y="330" fill="#E6EDF3" x="1056">.</text>
+    <text y="330" fill="#7D8A9A" x="1065 1074 1083">...</text>
+    <text y="330" fill="#2A3644" x="1092">|</text>
+    <text y="349" fill="#E6EDF3" x="75 84 93 102 111 120 129 138 147 156 165 174">e_shstrndx  </text>
+    <text y="349" fill="#8B98A8" x="183 192 201 210 219 228 237 246 255">18 (0x12)</text>
+    <text y="349" fill="#2A3644" x="381">│</text>
+    <text y="349" fill="#56C2E6" x="399 408 417 426 435 444 453 462">000000F0</text>
+    <text y="349" fill="#B48EF7" x="498 507">94</text>
+    <text y="349" fill="#E6EDF3" x="525 534 543">0A </text>
+    <text y="349" fill="#7D8A9A" x="552 561">00</text>
+    <text y="349" fill="#7D8A9A" x="579 588">00</text>
+    <text y="349" fill="#7D8A9A" x="606 615">00</text>
+    <text y="349" fill="#7D8A9A" x="633 642">00</text>
+    <text y="349" fill="#7D8A9A" x="660 669">00</text>
+    <text y="349" fill="#7D8A9A" x="687 696">00</text>
+    <text y="349" fill="#B48EF7" x="723 732">94</text>
+    <text y="349" fill="#7BD88F" x="750 759">2A</text>
+    <text y="349" fill="#7D8A9A" x="777 786">00</text>
+    <text y="349" fill="#E6EDF3" x="804 813 822">01 </text>
+    <text y="349" fill="#7D8A9A" x="831 840">00</text>
+    <text y="349" fill="#7D8A9A" x="858 867">00</text>
+    <text y="349" fill="#7D8A9A" x="885 894">00</text>
+    <text y="349" fill="#7D8A9A" x="912 921">00</text>
+    <text y="349" fill="#2A3644" x="939">|</text>
+    <text y="349" fill="#B48EF7" x="948">.</text>
+    <text y="349" fill="#E6EDF3" x="957">.</text>
+    <text y="349" fill="#7D8A9A" x="966 975 984 993 1002 1011">......</text>
+    <text y="349" fill="#B48EF7" x="1020">.</text>
+    <text y="349" fill="#7BD88F" x="1029">*</text>
+    <text y="349" fill="#7D8A9A" x="1038">.</text>
+    <text y="349" fill="#E6EDF3" x="1047">.</text>
+    <text y="349" fill="#7D8A9A" x="1056 1065 1074 1083">....</text>
+    <text y="349" fill="#2A3644" x="1092">|</text>
+    <text y="368" fill="#8B98A8" x="39">▸</text>
+    <text y="368" fill="#E6EDF3" x="57 66 75 84 93 102 111 120 129 138 147 156 165 174 183 192 201">program_headers  </text>
+    <text y="368" fill="#7D8A9A" x="210 219 228 237 246 255 264 273 282 291 300">6 elementos</text>
+    <text y="368" fill="#2A3644" x="381">│</text>
+    <text y="368" fill="#56C2E6" x="399 408 417 426 435 444 453 462">00000100</text>
+    <text y="368" fill="#B48EF7" x="498 507">94</text>
+    <text y="368" fill="#7BD88F" x="525 534">2A</text>
+    <text y="368" fill="#7D8A9A" x="552 561">00</text>
+    <text y="368" fill="#E6EDF3" x="579 588 597">01 </text>
+    <text y="368" fill="#7D8A9A" x="606 615">00</text>
+    <text y="368" fill="#7D8A9A" x="633 642">00</text>
+    <text y="368" fill="#7D8A9A" x="660 669">00</text>
+    <text y="368" fill="#7D8A9A" x="687 696">00</text>
+    <text y="368" fill="#E6EDF3" x="723 732 741">04 </text>
+    <text y="368" fill="#7D8A9A" x="750 759">00</text>
+    <text y="368" fill="#7D8A9A" x="777 786">00</text>
+    <text y="368" fill="#7D8A9A" x="804 813">00</text>
+    <text y="368" fill="#7D8A9A" x="831 840">00</text>
+    <text y="368" fill="#7D8A9A" x="858 867">00</text>
+    <text y="368" fill="#7D8A9A" x="885 894">00</text>
+    <text y="368" fill="#7D8A9A" x="912 921">00</text>
+    <text y="368" fill="#2A3644" x="939">|</text>
+    <text y="368" fill="#B48EF7" x="948">.</text>
+    <text y="368" fill="#7BD88F" x="957">*</text>
+    <text y="368" fill="#7D8A9A" x="966">.</text>
+    <text y="368" fill="#E6EDF3" x="975">.</text>
+    <text y="368" fill="#7D8A9A" x="984 993 1002 1011">....</text>
+    <text y="368" fill="#E6EDF3" x="1020">.</text>
+    <text y="368" fill="#7D8A9A" x="1029 1038 1047 1056 1065 1074 1083">.......</text>
+    <text y="368" fill="#2A3644" x="1092">|</text>
+    <text y="387" fill="#8B98A8" x="39">▸</text>
+    <text y="387" fill="#E6EDF3" x="57 66 75 84 93 102 111 120 129 138 147 156 165 174 183 192 201">section_headers  </text>
+    <text y="387" fill="#7D8A9A" x="210 219 228 237 246 255 264 273 282 291 300 309">20 elementos</text>
+    <text y="387" fill="#2A3644" x="381">│</text>
+    <text y="387" fill="#56C2E6" x="399 408 417 426 435 444 453 462">00000110</text>
+    <text y="387" fill="#7BD88F" x="498 507">24</text>
+    <text y="387" fill="#E6EDF3" x="525 534 543">02 </text>
+    <text y="387" fill="#7D8A9A" x="552 561">00</text>
+    <text y="387" fill="#7D8A9A" x="579 588">00</text>
+    <text y="387" fill="#7D8A9A" x="606 615">00</text>
+    <text y="387" fill="#7D8A9A" x="633 642">00</text>
+    <text y="387" fill="#7D8A9A" x="660 669">00</text>
+    <text y="387" fill="#7D8A9A" x="687 696">00</text>
+    <text y="387" fill="#7D8A9A" x="723 732">00</text>
+    <text y="387" fill="#E6EDF3" x="750 759 768">10 </text>
+    <text y="387" fill="#7D8A9A" x="777 786">00</text>
+    <text y="387" fill="#7D8A9A" x="804 813">00</text>
+    <text y="387" fill="#7D8A9A" x="831 840">00</text>
+    <text y="387" fill="#7D8A9A" x="858 867">00</text>
+    <text y="387" fill="#7D8A9A" x="885 894">00</text>
+    <text y="387" fill="#7D8A9A" x="912 921">00</text>
+    <text y="387" fill="#2A3644" x="939">|</text>
+    <text y="387" fill="#7BD88F" x="948">$</text>
+    <text y="387" fill="#E6EDF3" x="957">.</text>
+    <text y="387" fill="#7D8A9A" x="966 975 984 993 1002 1011 1020">.......</text>
+    <text y="387" fill="#E6EDF3" x="1029">.</text>
+    <text y="387" fill="#7D8A9A" x="1038 1047 1056 1065 1074 1083">......</text>
+    <text y="387" fill="#2A3644" x="1092">|</text>
+    <text y="406" fill="#8B98A8" x="39">▸</text>
+    <text y="406" fill="#E6EDF3" x="57 66 75 84 93 102 111 120 129">symbols  </text>
+    <text y="406" fill="#7D8A9A" x="138 147 156 165 174 183 192 201">1 campos</text>
+    <text y="406" fill="#2A3644" x="381">│</text>
+    <text y="406" fill="#56C2E6" x="399 408 417 426 435 444 453 462">00000120</text>
+    <text y="406" fill="#7BD88F" x="498 507">50</text>
+    <text y="406" fill="#B48EF7" x="525 534">E5</text>
+    <text y="406" fill="#7BD88F" x="552 561">74</text>
+    <text y="406" fill="#7BD88F" x="579 588">64</text>
+    <text y="406" fill="#E6EDF3" x="606 615 624">04 </text>
+    <text y="406" fill="#7D8A9A" x="633 642">00</text>
+    <text y="406" fill="#7D8A9A" x="660 669">00</text>
+    <text y="406" fill="#7D8A9A" x="687 696">00</text>
+    <text y="406" fill="#B48EF7" x="723 732">B8</text>
+    <text y="406" fill="#E6EDF3" x="750 759 768">01 </text>
+    <text y="406" fill="#7D8A9A" x="777 786">00</text>
+    <text y="406" fill="#7D8A9A" x="804 813">00</text>
+    <text y="406" fill="#7D8A9A" x="831 840">00</text>
+    <text y="406" fill="#7D8A9A" x="858 867">00</text>
+    <text y="406" fill="#7D8A9A" x="885 894">00</text>
+    <text y="406" fill="#7D8A9A" x="912 921">00</text>
+    <text y="406" fill="#2A3644" x="939">|</text>
+    <text y="406" fill="#7BD88F" x="948">P</text>
+    <text y="406" fill="#B48EF7" x="957">.</text>
+    <text y="406" fill="#7BD88F" x="966 975">td</text>
+    <text y="406" fill="#E6EDF3" x="984">.</text>
+    <text y="406" fill="#7D8A9A" x="993 1002 1011">...</text>
+    <text y="406" fill="#B48EF7" x="1020">.</text>
+    <text y="406" fill="#E6EDF3" x="1029">.</text>
+    <text y="406" fill="#7D8A9A" x="1038 1047 1056 1065 1074 1083">......</text>
+    <text y="406" fill="#2A3644" x="1092">|</text>
+    <text y="425" fill="#8B98A8" x="39">▸</text>
+    <text y="425" fill="#E6EDF3" x="57 66 75 84 93 102">code  </text>
+    <text y="425" fill="#7D8A9A" x="111 120 129 138 147 156 165 174">1 campos</text>
+    <text y="425" fill="#2A3644" x="381">│</text>
+    <text y="425" fill="#56C2E6" x="399 408 417 426 435 444 453 462">00000130</text>
+    <text y="425" fill="#B48EF7" x="498 507">B8</text>
+    <text y="425" fill="#E6EDF3" x="525 534 543">01 </text>
+    <text y="425" fill="#7D8A9A" x="552 561">00</text>
+    <text y="425" fill="#E6EDF3" x="579 588 597">01 </text>
+    <text y="425" fill="#7D8A9A" x="606 615">00</text>
+    <text y="425" fill="#7D8A9A" x="633 642">00</text>
+    <text y="425" fill="#7D8A9A" x="660 669">00</text>
+    <text y="425" fill="#7D8A9A" x="687 696">00</text>
+    <text y="425" fill="#B48EF7" x="723 732">B8</text>
+    <text y="425" fill="#E6EDF3" x="750 759 768">01 </text>
+    <text y="425" fill="#7D8A9A" x="777 786">00</text>
+    <text y="425" fill="#E6EDF3" x="804 813 822">01 </text>
+    <text y="425" fill="#7D8A9A" x="831 840">00</text>
+    <text y="425" fill="#7D8A9A" x="858 867">00</text>
+    <text y="425" fill="#7D8A9A" x="885 894">00</text>
+    <text y="425" fill="#7D8A9A" x="912 921">00</text>
+    <text y="425" fill="#2A3644" x="939">|</text>
+    <text y="425" fill="#B48EF7" x="948">.</text>
+    <text y="425" fill="#E6EDF3" x="957">.</text>
+    <text y="425" fill="#7D8A9A" x="966">.</text>
+    <text y="425" fill="#E6EDF3" x="975">.</text>
+    <text y="425" fill="#7D8A9A" x="984 993 1002 1011">....</text>
+    <text y="425" fill="#B48EF7" x="1020">.</text>
+    <text y="425" fill="#E6EDF3" x="1029">.</text>
+    <text y="425" fill="#7D8A9A" x="1038">.</text>
+    <text y="425" fill="#E6EDF3" x="1047">.</text>
+    <text y="425" fill="#7D8A9A" x="1056 1065 1074 1083">....</text>
+    <text y="425" fill="#2A3644" x="1092">|</text>
+    <text y="444" fill="#8B98A8" x="39">▸</text>
+    <text y="444" fill="#E6EDF3" x="57 66 75 84 93 102 111 120 129 138 147">functions  </text>
+    <text y="444" fill="#7D8A9A" x="156 165 174 183 192 201 210 219 228">28 campos</text>
+    <text y="444" fill="#2A3644" x="381">│</text>
+    <text y="444" fill="#56C2E6" x="399 408 417 426 435 444 453 462">00000140</text>
+    <text y="444" fill="#B48EF7" x="498 507">9C</text>
+    <text y="444" fill="#7D8A9A" x="525 534">00</text>
+    <text y="444" fill="#7D8A9A" x="552 561">00</text>
+    <text y="444" fill="#7D8A9A" x="579 588">00</text>
+    <text y="444" fill="#7D8A9A" x="606 615">00</text>
+    <text y="444" fill="#7D8A9A" x="633 642">00</text>
+    <text y="444" fill="#7D8A9A" x="660 669">00</text>
+    <text y="444" fill="#7D8A9A" x="687 696">00</text>
+    <text y="444" fill="#B48EF7" x="723 732">9C</text>
+    <text y="444" fill="#7D8A9A" x="750 759">00</text>
+    <text y="444" fill="#7D8A9A" x="777 786">00</text>
+    <text y="444" fill="#7D8A9A" x="804 813">00</text>
+    <text y="444" fill="#7D8A9A" x="831 840">00</text>
+    <text y="444" fill="#7D8A9A" x="858 867">00</text>
+    <text y="444" fill="#7D8A9A" x="885 894">00</text>
+    <text y="444" fill="#7D8A9A" x="912 921">00</text>
+    <text y="444" fill="#2A3644" x="939">|</text>
+    <text y="444" fill="#B48EF7" x="948">.</text>
+    <text y="444" fill="#7D8A9A" x="957 966 975 984 993 1002 1011">.......</text>
+    <text y="444" fill="#B48EF7" x="1020">.</text>
+    <text y="444" fill="#7D8A9A" x="1029 1038 1047 1056 1065 1074 1083">.......</text>
+    <text y="444" fill="#2A3644" x="1092">|</text>
+    <text y="463" fill="#2A3644" x="381">│</text>
+    <text y="463" fill="#56C2E6" x="399 408 417 426 435 444 453 462">00000150</text>
+    <text y="463" fill="#E6EDF3" x="498 507 516">04 </text>
+    <text y="463" fill="#7D8A9A" x="525 534">00</text>
+    <text y="463" fill="#7D8A9A" x="552 561">00</text>
+    <text y="463" fill="#7D8A9A" x="579 588">00</text>
+    <text y="463" fill="#7D8A9A" x="606 615">00</text>
+    <text y="463" fill="#7D8A9A" x="633 642">00</text>
+    <text y="463" fill="#7D8A9A" x="660 669">00</text>
+    <text y="463" fill="#7D8A9A" x="687 696">00</text>
+    <text y="463" fill="#7BD88F" x="723 732">51</text>
+    <text y="463" fill="#B48EF7" x="750 759">E5</text>
+    <text y="463" fill="#7BD88F" x="777 786">74</text>
+    <text y="463" fill="#7BD88F" x="804 813">64</text>
+    <text y="463" fill="#E6EDF3" x="831 840 849">06 </text>
+    <text y="463" fill="#7D8A9A" x="858 867">00</text>
+    <text y="463" fill="#7D8A9A" x="885 894">00</text>
+    <text y="463" fill="#7D8A9A" x="912 921">00</text>
+    <text y="463" fill="#2A3644" x="939">|</text>
+    <text y="463" fill="#E6EDF3" x="948">.</text>
+    <text y="463" fill="#7D8A9A" x="957 966 975 984 993 1002 1011">.......</text>
+    <text y="463" fill="#7BD88F" x="1020">Q</text>
+    <text y="463" fill="#B48EF7" x="1029">.</text>
+    <text y="463" fill="#7BD88F" x="1038 1047">td</text>
+    <text y="463" fill="#E6EDF3" x="1056">.</text>
+    <text y="463" fill="#7D8A9A" x="1065 1074 1083">...</text>
+    <text y="463" fill="#2A3644" x="1092">|</text>
+    <text y="482" fill="#2A3644" x="381">│</text>
+    <text y="482" fill="#56C2E6" x="399 408 417 426 435 444 453 462">00000160</text>
+    <text y="482" fill="#7D8A9A" x="498 507">00</text>
+    <text y="482" fill="#7D8A9A" x="525 534">00</text>
+    <text y="482" fill="#7D8A9A" x="552 561">00</text>
+    <text y="482" fill="#7D8A9A" x="579 588">00</text>
+    <text y="482" fill="#7D8A9A" x="606 615">00</text>
+    <text y="482" fill="#7D8A9A" x="633 642">00</text>
+    <text y="482" fill="#7D8A9A" x="660 669">00</text>
+    <text y="482" fill="#7D8A9A" x="687 696">00</text>
+    <text y="482" fill="#7D8A9A" x="723 732">00</text>
+    <text y="482" fill="#7D8A9A" x="750 759">00</text>
+    <text y="482" fill="#7D8A9A" x="777 786">00</text>
+    <text y="482" fill="#7D8A9A" x="804 813">00</text>
+    <text y="482" fill="#7D8A9A" x="831 840">00</text>
+    <text y="482" fill="#7D8A9A" x="858 867">00</text>
+    <text y="482" fill="#7D8A9A" x="885 894">00</text>
+    <text y="482" fill="#7D8A9A" x="912 921">00</text>
+    <text y="482" fill="#2A3644" x="939">|</text>
+    <text y="482" fill="#7D8A9A" x="948 957 966 975 984 993 1002 1011 1020 1029 1038 1047 1056 1065 1074 1083">................</text>
+    <text y="482" fill="#2A3644" x="1092">|</text>
+    <text y="501" fill="#2A3644" x="381">│</text>
+    <text y="501" fill="#56C2E6" x="399 408 417 426 435 444 453 462">00000170</text>
+    <text y="501" fill="#7D8A9A" x="498 507">00</text>
+    <text y="501" fill="#7D8A9A" x="525 534">00</text>
+    <text y="501" fill="#7D8A9A" x="552 561">00</text>
+    <text y="501" fill="#7D8A9A" x="579 588">00</text>
+    <text y="501" fill="#7D8A9A" x="606 615">00</text>
+    <text y="501" fill="#7D8A9A" x="633 642">00</text>
+    <text y="501" fill="#7D8A9A" x="660 669">00</text>
+    <text y="501" fill="#7D8A9A" x="687 696">00</text>
+    <text y="501" fill="#7D8A9A" x="723 732">00</text>
+    <text y="501" fill="#7D8A9A" x="750 759">00</text>
+    <text y="501" fill="#7D8A9A" x="777 786">00</text>
+    <text y="501" fill="#7D8A9A" x="804 813">00</text>
+    <text y="501" fill="#7D8A9A" x="831 840">00</text>
+    <text y="501" fill="#7D8A9A" x="858 867">00</text>
+    <text y="501" fill="#7D8A9A" x="885 894">00</text>
+    <text y="501" fill="#7D8A9A" x="912 921">00</text>
+    <text y="501" fill="#2A3644" x="939">|</text>
+    <text y="501" fill="#7D8A9A" x="948 957 966 975 984 993 1002 1011 1020 1029 1038 1047 1056 1065 1074 1083">................</text>
+    <text y="501" fill="#2A3644" x="1092">|</text>
+    <text y="520" fill="#2A3644" x="12 21 30 39 48 57 66 75 84 93 102 111 120 129 138 147 156 165 174 183 192 201 210 219 228 237 246 255 264 273 282 291 300 309 318 327 336 345 354 363 372 381 390 399 408 417 426 435 444 453 462 471 480 489 498 507 516 525 534 543 552 561 570 579 588 597 606 615 624 633 642 651 660 669 678 687 696 705 714 723 732 741 750 759 768 777 786 795 804 813 822 831 840 849 858 867 876 885 894 903 912 921 930 939 948 957 966 975 984 993 1002 1011 1020 1029 1038 1047 1056 1065 1074 1083 1092 1101">─────────────────────────────────────────┴────────────────────────────────────────────────────────────────────────────────</text>
+    <text y="539" fill="#8B98A8" x="21 30 39 48 57">campo</text>
+    <text y="539" fill="#F5A524" font-weight="bold" x="84 93 102 111 120 129 138 147 156 165 174 183 192 201 210 219 228 237 246 255">elf.header.e_machine</text>
+    <text y="539" fill="#8B98A8" x="273 282">= </text>
+    <text y="539" fill="#E6EDF3" x="291 300 309 318 327 336 345 354 363 372">62 (0x3E) </text>
+    <text y="539" fill="#56C2E6" x="381 390 399 408 417 426">X86_64</text>
+    <text y="539" fill="#8B98A8" x="444 453 462 471 480 489 498 507 516 525 534 543 552 561 570 579 588 597 606">· u16le · 0x12–0x13</text>
+    <rect x="111" y="544" width="9" height="19" fill="#56C2E6"/>
+    <text y="558" fill="#8B98A8" x="21 30 39 48 57 66 75 84">entropía</text>
+    <text y="558" fill="#0B0F14" x="111">▄</text>
+    <text y="558" fill="#7D8A9A" x="120">▂</text>
+    <text y="558" fill="#56C2E6" x="129 138 147 156 165 174">▃▃▃▃▃▃</text>
+    <text y="558" fill="#7D8A9A" x="183 192">▂▂</text>
+    <text y="558" fill="#56C2E6" x="201 210 219 228 237 246 255 264 273 282 291 300 309 318 327 336 345">▃▃▃▃▃▃▃▃▃▃▃▃▃▃▄▃▃</text>
+    <text y="558" fill="#7D8A9A" x="354">▂</text>
+    <text y="558" fill="#56C2E6" x="363 372 381 390 399 408 417 426 435 444 453 462 471 480 489 498 507 516 525 534 543 552 561 570 579 588 597 606 615 624 633 642 651 660 669 678 687 696 705 714 723 732 741 750 759 768 777 786 795 804 813 822">▃▃▃▃▃▃▃▃▃▃▅▅▅▅▅▅▅▅▆▅▆▅▅▅▅▅▆▅▅▅▅▆▅▅▅▅▅▅▅▅▅▆▅▆▆▆▆▆▆▆▆▄</text>
+    <text y="558" fill="#7D8A9A" x="831 840">▁▁</text>
+    <text y="558" fill="#56C2E6" x="849 858 867">▆▆▅</text>
+    <text y="558" fill="#8B98A8" x="894 903 912 921 930 939 948 957">4.52 / 8</text>
+    <rect x="12" y="563" width="1098" height="19" fill="#121923"/>
+    <text y="577" fill="#8B98A8" x="21 30 39 48 57 66 75 84 93 102 111 120 129 138 147 156 165 174 183 192 201 210 219 228 237 246 255 264 273 282 291 300 309 318 327 336 345 354 363 372 381 390 399 408 417 426 435 444 453 462 471 480 489 498 507 516 525 534 543 552 561 570 579 588 597 606 615 624 633 642 651 660 669 678 687 696 705 714 723 732 741 750 759 768 777 786 795 804 813 822 831 840 849 858 867 876 885 894 903 912 921 930 939 948 957 966 975 984 993 1002 1011 1020 1029 1038 1047 1056 1065 1074 1083 1092 1101">q salir  tab panel  flechas mover  enter abrir  g ir a  a anotar  ? ayuda                                                </text>
+  </g>
+</svg>

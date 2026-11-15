@@ -91,16 +91,21 @@ Boceto de la pantalla principal con la identidad aplicada. El campo `machine` es
 
 Los valores de la maqueta son ilustrativos.
 
-## 7. Dónde vivirán estos valores
+## 7. Dónde viven estos valores
 
-Ningún color ni texto de interfaz queda escrito en el código:
+Ningún color ni texto de interfaz está escrito en el código:
 
-- Los temas serán archivos de datos (`themes/lente-dark.lua` y `themes/lente-light.lua`) con los papeles de la sección 3. Como el taller ya incrusta Lua, cualquiera podrá escribir su propio tema.
-- Una prueba automática recalculará el contraste de cada tema y fallará si algún color de texto baja de 4,5:1.
-- Los textos de la interfaz irán en archivos de idioma (español e inglés), elegidos según la variable `LANG`.
+- **Temas**: [`src/tui/theme.dark.zon`](../src/tui/theme.dark.zon) y [`src/tui/theme.light.zon`](../src/tui/theme.light.zon), con los papeles de la sección 3 y, para cada uno, el color de la paleta de 16 colores ANSI que lo sustituye. Se eligen con `LENTE_THEME`. La propuesta inicial era escribirlos en Lua; se usó ZON, el formato de datos de Zig, porque se comprueba al compilar y no necesita ejecutar nada.
+- **Contraste**: una prueba de [`src/tui/theme.zig`](../src/tui/theme.zig) recalcula con la fórmula de WCAG el contraste de cada color de texto de cada tema sobre las dos superficies y falla si alguno baja de 4,5:1.
+- **Textos**: [`src/cli/messages.es.zon`](../src/cli/messages.es.zon) y [`src/cli/messages.en.zon`](../src/cli/messages.en.zon), elegidos con `LENTE_LANG` o, si falta, con `LANG`. Una prueba exige que ambos idiomas tengan los mismos mensajes con los mismos huecos.
+- **Señales que no dependen del color**: el campo seleccionado lleva `»` en el árbol y corchetes en el hex; el panel activo, corchetes en su título; los retos resueltos del laboratorio, `[x]`.
+- **Modos de color**: color verdadero cuando la terminal lo admite, la paleta de 16 colores si no, y ninguno con `NO_COLOR`. Sin UTF-8 en el entorno, el taller dibuja solo con ASCII (`(o) LENTE`, `|`, `-`).
 
-## 8. Pendiente
+## 8. Capturas
 
-- Exportar PNG: imagen social del repositorio (1280 × 640) y capturas del README.
+Las capturas del README las dibuja el propio taller: `lente open <archivo> --render 122x30 --keys … --svg` guarda el fotograma como SVG con los colores del tema. Son exactamente lo que muestra la terminal, sin maquetas.
+
+## 9. Pendiente
+
+- Imagen social del repositorio en PNG (1280 × 640): GitHub no acepta SVG para ella.
 - Variante simplificada del icono para 16 px (a ese tamaño la rejilla no se distingue).
-- Probar la paleta en un terminal de 16 colores y con `NO_COLOR`.
