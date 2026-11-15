@@ -75,7 +75,12 @@ CMD ["zig", "build", "coverage", "--prefix", "/home/lente/out"]
 # ---------------------------------------------------------------------------
 FROM ${DEBIAN_IMAGE} AS runtime
 
-RUN useradd --create-home --uid 10001 --shell /usr/sbin/nologin lente
+# The base is pinned by digest; the security updates Debian has published
+# since then are applied on top, so the image ships no issue with a fix.
+RUN apt-get update \
+ && apt-get upgrade -y --no-install-recommends \
+ && rm -rf /var/lib/apt/lists/* \
+ && useradd --create-home --uid 10001 --shell /usr/sbin/nologin lente
 
 COPY --from=build /home/lente/out/bin/lente /usr/local/bin/lente
 COPY --from=build /home/lente/out/samples /opt/lente/samples
