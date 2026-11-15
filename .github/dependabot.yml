@@ -1,0 +1,12 @@
+# Dependabot no entiende build.zig.zon ni toolchain.env: Zig, Lua, Capstone,
+# SQLite y las bibliotecas de Zig se actualizan a mano (ver docs/verificacion.md).
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly

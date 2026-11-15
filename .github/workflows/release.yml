@@ -1,0 +1,46 @@
+name: Publicación
+
+# Al subir una etiqueta v*, compila binarios estáticos para Linux (x86_64 y
+# aarch64), los prueba y los adjunta a una publicación de GitHub.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    name: Binarios estáticos
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Instalar Zig fijado (SHA-256 verificado)
+        run: |
+          sh scripts/install-zig.sh toolchain.env "$RUNNER_TEMP/zig"
+          echo "$RUNNER_TEMP/zig" >> "$GITHUB_PATH"
+      - name: Fuentes de Lua en la caché (SHA-256 verificado)
+        run: sh scripts/seed-lua.sh toolchain.env
+      - name: Pruebas antes de publicar
+        run: zig build test
+      - name: Compilar
+        env:
+          VERSION: ${{ github.ref_name }}
+        run: |
+          for arch in x86_64 aarch64; do
+            prefix="dist/lente-$VERSION-$arch-linux"
+            zig build -Dtarget="$arch-linux-musl" -Doptimize=ReleaseSafe --prefix "$prefix"
+            cp README.md LICENSE THIRD-PARTY-NOTICES.md "$prefix/"
+            cp -r maps "$prefix/"
+            tar -C dist -czf "lente-$VERSION-$arch-linux.tar.gz" "lente-$VERSION-$arch-linux"
+          done
+          sha256sum lente-*.tar.gz > SHA256SUMS
+      - uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
+        with:
+          files: |
+            lente-*.tar.gz
+            SHA256SUMS
